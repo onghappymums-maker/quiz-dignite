@@ -2,8 +2,10 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- ── THÈME & PWA ──────────────────────────────────────── -->
     <meta name="theme-color" content="#E8003D" />
@@ -13,11 +15,11 @@
     <meta name="apple-mobile-web-app-title" content="Quiz Dignité" />
 
     <!-- ── SEO BASIQUE ──────────────────────────────────────── -->
-    <title>Quiz Dignité — Santé menstruelle, droits des femmes & dignité | ONG Happy Mum's</title>
-    <meta name="description" content="L'app éducative bilingue qui change les règles. Quiz interactifs sur la santé menstruelle, les droits des femmes et la dignité — pour les filles et jeunes femmes d'Afrique de l'Ouest." />
+    <title>Quiz Dignité — Règles, corps et droits des filles | Happy Mum's</title>
+    <meta name="description" content="Quiz, jeux et escape game gratuits, en français et en anglais, pour parler des règles, du corps et des droits des filles, sans tabou. Par l'ONG Happy Mum's." />
     <meta name="keywords" content="quiz dignité, santé menstruelle, droits des femmes, happy mums, éducation filles, afrique de l ouest, dignité, cote d'ivoire" />
     <meta name="author" content="ONG Happy Mum's" />
-    <link rel="canonical" href="https://www.quizdignite.org" />
+    <link rel="canonical" href="https://www.quizdignite.org/" />
 
     <!-- ── OPEN GRAPH (WhatsApp, Facebook, LinkedIn) ────────── -->
     <meta property="og:type"         content="website" />
@@ -27,7 +29,8 @@
     <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:title"        content="Quiz Dignité — Santé menstruelle, droits des femmes & dignité" />
     <meta property="og:description"  content="L'app éducative bilingue qui change les règles. Quiz interactifs, jeux éducatifs, escape game DSSR — pour les filles et jeunes femmes d'Afrique de l'Ouest." />
-    <meta property="og:image"        content="https://www.quizdignite.org/og-image.png" />
+    <meta property="og:image"        content="https://www.quizdignite.org/og-image.jpg" />
+    <meta property="og:image:type"   content="image/jpeg" />
     <meta property="og:image:width"  content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt"    content="Quiz Dignité par ONG Happy Mum's" />
@@ -37,7 +40,7 @@
     <meta name="twitter:site"        content="@happymums_ong" />
     <meta name="twitter:title"       content="Quiz Dignité — Santé menstruelle, droits des femmes & dignité" />
     <meta name="twitter:description" content="L'app éducative bilingue qui change les règles. Quiz, jeux, escape game — pour les filles d'Afrique de l'Ouest." />
-    <meta name="twitter:image"       content="https://www.quizdignite.org/og-image.png" />
+    <meta name="twitter:image"       content="https://www.quizdignite.org/og-image.jpg" />
 
     <!-- ── SCHEMA.ORG — Organisation & Application ──────────── -->
     <script type="application/ld+json">
@@ -51,7 +54,7 @@
           "alternateName": "Happy Mum's",
           "url": "https://www.quizdignite.org",
           "logo": "https://www.quizdignite.org/icon-512.png",
-          "image": "https://www.quizdignite.org/og-image.png",
+          "image": "https://www.quizdignite.org/og-image.jpg",
           "description": "ONG dédiée à la santé menstruelle, aux droits des femmes et à la dignité des filles et jeunes femmes d'Afrique de l'Ouest.",
           "foundingDate": "2020",
           "areaServed": {
@@ -108,6 +111,9 @@
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; padding: 0; background: #E8003D; }
+      body { touch-action: manipulation; }
+      .seo { max-width: 640px; margin: 0 auto; padding: 32px 20px; font-family: system-ui, sans-serif; color: #fff; line-height: 1.5; }
+      .seo a { color: #fff; font-weight: 700; }
       #root { margin: 0; padding: 0; }
       #pre-splash {
         position: fixed; inset: 0; z-index: 99999;
@@ -118,7 +124,23 @@
   </head>
   <body>
     <div id="pre-splash"></div>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Contenu lisible avant le chargement de l'app (moteurs de recherche, aperçus). React le remplace au démarrage. -->
+      <main class="seo">
+        <h1>Quiz Dignité</h1>
+        <p>L'app gratuite de l'ONG Happy Mum's pour apprendre, sans tabou, ce qu'on ne dit pas toujours aux filles sur les règles, le corps et leurs droits. En français et en anglais.</p>
+        <h2>Ce que tu y trouves</h2>
+        <ul>
+          <li>Des quiz par thème, sur 3 niveaux, avec une explication après chaque réponse</li>
+          <li>Des jeux éducatifs et un Escape Game</li>
+          <li>Des modules sur les droits des femmes</li>
+          <li>Matrimoine : des héroïnes africaines d'hier et d'aujourd'hui</li>
+          <li>Un journal « Je me célèbre » et un écran SOS &amp; Aide</li>
+        </ul>
+        <p>Pas de compte, pas de publicité. Ta progression reste sur ton téléphone.</p>
+        <p><a href="/confidentialite.html">Confidentialité</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
