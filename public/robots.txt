@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quizdignite.org/sitemap.xml
+Sitemap: https://www.quizdignite.org/sitemap.xml

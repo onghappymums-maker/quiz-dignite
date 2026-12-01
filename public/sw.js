@@ -1,10 +1,11 @@
-const CACHE = "quiz-dignite-v12";
+const CACHE = "quiz-dignite-v13";
 
 // Fichiers essentiels à mettre en cache pour le hors ligne
 const ASSETS = [
   "/",
   "/index.html",
-  "/og-image.png",
+  "/favicon.ico",
+  "/akissi.png",
   "/icon-192.png",
   "/icon-512.png",
   "/manifest.json"
@@ -36,7 +37,11 @@ self.addEventListener("fetch", e => {
 
   // Ignore les requêtes non-GET et les extensions externes
   if (e.request.method !== "GET") return;
-  if (!url.origin.includes("quizdignite.org") && !url.origin.includes("localhost")) return;
+  if (url.origin !== self.location.origin) return;
+  // Sauvegarde en ligne et autres API : toujours le réseau, jamais le cache
+  if (url.pathname.startsWith("/api/")) return;
+  // Gros fichiers à télécharger : pas de cache
+  if (/\.apk$/i.test(url.pathname)) return;
   // Vidéos : le navigateur les charge lui-même (par morceaux). Le service worker ne s'en mêle pas,
   // sinon certains téléphones (iPhone surtout) refusent de les lire.
   if (e.request.headers.has("range") || /\.(mp4|webm|mov)$/i.test(url.pathname)) return;
@@ -51,7 +56,7 @@ self.addEventListener("fetch", e => {
           caches.open(CACHE).then(c => c.put(e.request, clone));
           return resp;
         })
-        .catch(() => cached || caches.match("/index.html"));
+        .catch(() => cached || (e.request.mode === "navigate" ? caches.match("/") .then(r => r || caches.match("/index.html")) : Response.error()));
     })
   );
 });
