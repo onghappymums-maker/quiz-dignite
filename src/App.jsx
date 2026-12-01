@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
 // Section Matrimoine : chargée seulement quand on l'ouvre. Sans réseau, un message s'affiche au lieu d'un écran vide.
-const Matrimoine = lazy(() => import("./components/matrimoine/Matrimoine").catch(() => ({ default: ({ lang, onExit }) => (
+const Matrimoine = lazy(() => import("./matrimoine/Matrimoine").catch(() => ({ default: ({ lang, onExit }) => (
   <div style={{ padding: "80px 24px", textAlign: "center", fontFamily: "Nunito,sans-serif" }}>
     <div style={{ fontSize: 48 }}>📶</div>
     <p style={{ fontSize: 17, fontWeight: 800, color: "#2B1A20" }}>{lang === "en" ? "No connection. Check your internet and try again." : "Pas de connexion. Vérifie ton internet et réessaie."}</p>
@@ -59,6 +59,8 @@ const bkCheck=o=>{if(!o||o.app!=="quizdignite"||typeof o.d!=="object")throw new 
 const bkApply=o=>{let n=0;for(const[k,v]of Object.entries(o.d||{})){if((BK_KEYS.includes(k)||k===BK_JOURNAL)&&typeof v==="string"){try{localStorage.setItem(k,v);n++;}catch(e){}}}return n;};
 const bkNewCode=()=>{const r=new Uint32Array(12);(window.crypto||{}).getRandomValues?window.crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.floor(Math.random()*1e9));const c=[...r].map(x=>BK_ALPHA[x%BK_ALPHA.length]).join("");return`QD-${c.slice(0,4)}-${c.slice(4,8)}-${c.slice(8,12)}`;};
 const bkNormCode=c=>String(c||"").toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/^QD/,"").slice(0,12).replace(/^(.{4})(.{4})(.{4})$/,"QD-$1-$2-$3");
+// Sauvegarde en ligne : passer à true quand api/backup.js et la base Upstash sont en ligne.
+const BK_ONLINE=false;
 const bkCloudSave=async code=>{const r=await fetch("/api/backup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,data:bkCollect({online:true})})});if(!r.ok)throw new Error(String(r.status));try{localStorage.setItem(BK_CLOUD_AT,new Date().toISOString());}catch(e){}return true;};
 const bkCloudLoad=async code=>{const r=await fetch(`/api/backup?code=${encodeURIComponent(code)}`);if(r.status===404)throw new Error("notfound");if(!r.ok)throw new Error(String(r.status));const j=await r.json();return bkCheck(j.data);};
 const bkCloudDelete=async code=>{const r=await fetch(`/api/backup?code=${encodeURIComponent(code)}`,{method:"DELETE"});if(!r.ok&&r.status!==404)throw new Error(String(r.status));return true;};
@@ -2053,7 +2055,7 @@ function PrivacyPage({onBack,lang}){
     ['💾 Backups','Backup on the phone: if you ask for it, the app creates a file or a code containing your progress. It stays with you. If you tick "include my journal", your journal is in it too: keep it somewhere safe.\nOnline backup (optional, only if you turn it on): your points, badges, levels, streak and settings are sent to our server, linked to a secret code. Never your first name, never your journal, no email. The backup is kept for 2 years after the last save, and you can delete it at any time in Settings › Backup.'],
     ['🔍 Audience measurement (Google Analytics 4)','We use Google Analytics 4 to understand how the app is used: screens visited, quizzes started and finished, themes chosen, shares, device type, language and approximate country. Google Analytics places cookies (for example "_ga") and a random identifier to tell visits apart. We never send your first name, your answers you type, or your journal. This data is processed by Google, possibly outside Côte d\'Ivoire. You can block these cookies in your browser settings.'],
     ['🍪 Cookies','The only cookies used are those of Google Analytics, for audience measurement. No advertising cookies. The app\'s local storage (progress, settings, journal) is used only to make the app work on your phone.'],
-    ['👧 Protection of girls','Quiz Dignité is designed for girls and young women aged 12 and above. No account, no email, no health information is requested. If something worries you, talk to a trusted adult or use the SOS & Help screen.'],
+    ['👧 Protection of girls','Quiz Dignité is designed for girls and young women aged 10 and above. No account, no email, no health information is requested. If something worries you, talk to a trusted adult or use the SOS & Help screen.'],
     ['🤝 Who handles the data','ONG Happy Mum\'s does not sell or rent any data. Technical providers: Vercel (website hosting), Google (audience measurement) and, only if you turn on online backup, Upstash (backup storage).'],
     ['✏️ Your rights & deleting your data','• Delete your progress: Settings › Reset my progress\n• Delete your online backup: Settings › Backup › Online\n• Delete everything (journal included): clear this site\'s data in your browser\nYou can ask us to access, correct or delete your data by writing to onghappymums@gmail.com.'],
     ['📞 Contact','ONG Happy Mum\'s — Abidjan, Côte d\'Ivoire\n📱 +225 07 13 51 26 98\n📧 onghappymums@gmail.com\n🌐 quizdignite.org'],
@@ -2063,7 +2065,7 @@ function PrivacyPage({onBack,lang}){
     ['💾 Sauvegardes','Sauvegarde sur le téléphone : si tu le demandes, l\'app crée un fichier ou un code qui contient ta progression. Il reste chez toi. Si tu coches « inclure mon journal », ton journal est dedans aussi : garde-le en lieu sûr.\nSauvegarde en ligne (facultative, seulement si tu l\'actives) : tes points, badges, niveaux, ta série et tes réglages sont envoyés sur notre serveur, liés à un code secret. Jamais ton prénom, jamais ton journal, pas d\'e-mail. La sauvegarde est conservée 2 ans après la dernière mise à jour, et tu peux la supprimer à tout moment dans Réglages › Sauvegarde.'],
     ['🔍 Mesure d\'audience (Google Analytics 4)','Nous utilisons Google Analytics 4 pour comprendre comment l\'app est utilisée : écrans visités, quiz commencés et terminés, thèmes choisis, partages, type d\'appareil, langue et pays approximatif. Google Analytics dépose des cookies (par exemple « _ga ») et un identifiant aléatoire pour distinguer les visites. Nous n\'envoyons jamais ton prénom, les textes que tu écris ni ton journal. Ces données sont traitées par Google, éventuellement hors de Côte d\'Ivoire. Tu peux bloquer ces cookies dans les réglages de ton navigateur.'],
     ['🍪 Cookies','Les seuls cookies utilisés sont ceux de Google Analytics, pour la mesure d\'audience. Aucun cookie publicitaire. Le stockage local de l\'app (progression, réglages, journal) sert uniquement à faire fonctionner l\'app sur ton téléphone.'],
-    ['👧 Protection des filles','Quiz Dignité s\'adresse aux filles et jeunes femmes à partir de 12 ans. Aucun compte, aucun e-mail, aucune information de santé n\'est demandée. Si quelque chose t\'inquiète, parles-en à un adulte de confiance ou utilise l\'écran SOS & Aide.'],
+    ['👧 Protection des filles','Quiz Dignité s\'adresse aux filles et jeunes femmes à partir de 10 ans. Aucun compte, aucun e-mail, aucune information de santé n\'est demandée. Si quelque chose t\'inquiète, parles-en à un adulte de confiance ou utilise l\'écran SOS & Aide.'],
     ['🤝 Qui traite les données','L\'ONG Happy Mum\'s ne vend ni ne loue aucune donnée. Prestataires techniques : Vercel (hébergement du site), Google (mesure d\'audience) et, seulement si tu actives la sauvegarde en ligne, Upstash (stockage des sauvegardes).'],
     ['✏️ Tes droits et la suppression de tes données','• Effacer ta progression : Réglages › Réinitialiser ma progression\n• Supprimer ta sauvegarde en ligne : Réglages › Sauvegarde › En ligne\n• Tout effacer (journal compris) : efface les données de ce site dans ton navigateur\nTu peux nous demander d\'accéder à tes données, de les corriger ou de les supprimer en écrivant à onghappymums@gmail.com.'],
     ['📞 Contact','ONG Happy Mum\'s — Abidjan, Côte d\'Ivoire\n📱 +225 07 13 51 26 98\n📧 onghappymums@gmail.com\n🌐 quizdignite.org'],
@@ -2347,22 +2349,24 @@ function Onboarding({onSubmit,lang}){
         <div style={{background:"rgba(255,255,255,.9)",backdropFilter:"blur(14px)",borderRadius:28,padding:"28px 22px",boxShadow:"0 10px 36px rgba(232,0,61,.12)",border:"1.5px solid rgba(255,255,255,.95)"}}>
           <div style={{textAlign:"center",marginBottom:18}}>
             <div style={{fontSize:"2.4rem",marginBottom:6}}>👋</div>
-            <div className="T" style={{fontSize:"1.55rem",fontWeight:900,color:P.text}}>{t("Comment t'appelles-tu ?","What is your name?")}</div>
+            <label htmlFor="qd-name" className="T" style={{display:"block",fontSize:"1.55rem",fontWeight:900,color:P.text}}>{t("Comment t'appelles-tu ?","What is your name?")}</label>
             <div style={{fontSize:"1.08rem",color:P.muted,marginTop:6,fontWeight:600}}>{t("Ton prénom pour personnaliser ton expérience","Your name to personalise your experience")}</div>
           </div>
-          <input value={name} onChange={e=>{setName(e.target.value);setErr("");}} placeholder={t("Ton prénom...","Your first name...")}
-            onKeyDown={e=>e.key==="Enter"&&(name.trim()?onSubmit(name,"Côte d'Ivoire"):setErr(t("Ton prénom est requis 🌸","Your name is required 🌸")))}
+          <input id="qd-name" autoComplete="given-name" value={name} onChange={e=>{setName(e.target.value);setErr("");}} placeholder={t("Ton prénom...","Your first name...")}
+            onKeyDown={e=>e.key==="Enter"&&(name.trim()?onSubmit(name,"Côte d'Ivoire"):setErr(t("Écris ton prénom, ou continue sans prénom 🌸","Type your name, or continue without one 🌸")))}
             style={{width:"100%",background:"rgba(255,255,255,.9)",border:`1.5px solid ${err?"#E74C3C":name?"rgba(232,0,61,.4)":"rgba(255,107,157,.2)"}`,borderRadius:16,padding:"17px 18px",color:P.text,fontFamily:"'Nunito',sans-serif",fontSize:"1.2rem",outline:"none",marginBottom:6,boxSizing:"border-box"}}/>
           {err&&<div style={{fontSize:"0.95rem",color:"#E74C3C",fontWeight:700,marginBottom:10,textAlign:"center"}}>{err}</div>}
           {!err&&<div style={{height:14}}/>}
-          <button onClick={()=>name.trim()?onSubmit(name,"Côte d'Ivoire"):setErr(t("Ton prénom est requis 🌸","Your name is required 🌸"))}
+          <button onClick={()=>name.trim()?onSubmit(name,"Côte d'Ivoire"):setErr(t("Écris ton prénom, ou continue sans prénom 🌸","Type your name, or continue without one 🌸"))}
             style={{width:"100%",background:G,color:"white",border:"none",borderRadius:50,padding:"19px 22px",fontWeight:900,fontSize:"1.3rem",cursor:"pointer",boxShadow:"0 6px 22px rgba(232,0,61,.28)"}}>
             {t("C'est parti ! 🌸","Let's go! 🌸")}
           </button>
+          <button onClick={()=>onSubmit("","Côte d'Ivoire")} style={{width:"100%",background:"transparent",color:P.muted,border:"none",padding:"14px 10px 0",fontSize:"1.08rem",fontWeight:800,textDecoration:"underline",cursor:"pointer"}}>{t("Continuer sans prénom","Continue without a name")}</button>
           <button onClick={()=>setShowRestore(true)} style={{width:"100%",background:"transparent",color:P.red,border:"none",padding:"14px 10px 2px",fontSize:"1.08rem",fontWeight:800,textDecoration:"underline",cursor:"pointer"}}>💾 {t("J'ai déjà une sauvegarde","I already have a backup")}</button>
         </div>
         {showRestore&&<BackupPanel lang={lang} startTab="restore" fallbackName={name} onClose={()=>setShowRestore(false)}/>}
-        <p style={{fontSize:"0.9rem",color:P.muted,textAlign:"center",marginTop:18,opacity:.75}}>© 2026 ONG Happy Mum's – {t("Tous droits réservés","All rights reserved")}</p>
+        <p style={{fontSize:"1rem",textAlign:"center",marginTop:16,marginBottom:0}}><a href={lang==="en"?"/confidentialite.html#en":"/confidentialite.html"} target="_blank" rel="noopener" style={{color:P.red,fontWeight:800}}>🔒 {t("Ce que l'app fait de tes données","What the app does with your data")}</a></p>
+        <p style={{fontSize:"0.9rem",color:P.muted,textAlign:"center",marginTop:12,opacity:.75}}>© 2026 ONG Happy Mum's – {t("Tous droits réservés","All rights reserved")}</p>
       </div>
     </div>
   );
@@ -3408,7 +3412,7 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
   const btn=(bg,col="white",extra={})=>({width:"100%",background:bg,color:col,border:"none",borderRadius:50,padding:"16px 18px",fontSize:"1.12rem",fontWeight:900,cursor:busy?"wait":"pointer",opacity:busy?.7:1,...extra});
   const card={background:"white",borderRadius:22,padding:"18px 16px",boxShadow:"0 6px 18px rgba(232,0,61,.08)",border:"1.5px solid rgba(232,0,61,.1)",display:"flex",flexDirection:"column",gap:12};
   const p={fontSize:"1.05rem",color:P.text,lineHeight:1.5,margin:0,fontWeight:600};
-  const tabs=[["local",t("📱 Sur ce téléphone","📱 On this phone")],["online",t("☁️ En ligne","☁️ Online")],["restore",t("🔄 Restaurer","🔄 Restore")]];
+  const tabs=[["local",t("📱 Sur ce téléphone","📱 On this phone")],...(BK_ONLINE?[["online",t("☁️ En ligne","☁️ Online")]]:[]),["restore",t("🔄 Restaurer","🔄 Restore")]];
   return(
     <div role="dialog" aria-modal="true" aria-labelledby="bk-title" style={{position:"fixed",inset:0,zIndex:500,background:"#FFF4F7",overflowY:"auto"}}>
       <div style={{maxWidth:480,margin:"0 auto",padding:"16px 16px 120px",minHeight:"100dvh",display:"flex",flexDirection:"column"}}>
@@ -3452,11 +3456,11 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
 
         {tab==="restore"&&<div style={{display:"flex",flexDirection:"column",gap:14}}>
           <div style={{background:"#FFF4D6",borderRadius:16,padding:"12px 14px",fontSize:"1rem",fontWeight:700,color:"#9A6200",lineHeight:1.4}}>⚠️ {t("Restaurer remplace la progression actuelle de ce téléphone.","Restoring replaces this phone's current progress.")}</div>
-          <div style={card}>
+          {BK_ONLINE&&<div style={card}>
             <h2 className="T" style={{fontSize:"1.25rem",fontWeight:900,color:P.red,margin:0}}>☁️ {t("Avec mon code en ligne","With my online code")}</h2>
             <input value={codeIn} onChange={e=>setCodeIn(e.target.value.toUpperCase())} placeholder="QD-XXXX-XXXX-XXXX" autoCapitalize="characters" autoComplete="off" aria-label={t("Code en ligne","Online code")} style={{width:"100%",boxSizing:"border-box",border:"2px solid rgba(232,0,61,.25)",borderRadius:14,padding:"15px 14px",fontSize:"1.25rem",fontWeight:800,letterSpacing:1.5,textAlign:"center",color:P.text,outline:"none"}}/>
             <button disabled={busy} onClick={restoreCloud} style={btn(G)}>🔄 {busy?t("Un instant…","One moment…"):t("Récupérer ma progression","Get my progress back")}</button>
-          </div>
+          </div>}
           <div style={card}>
             <h2 className="T" style={{fontSize:"1.25rem",fontWeight:900,color:P.red,margin:0}}>📱 {t("Avec mon fichier ou mon code copié","With my file or copied code")}</h2>
             <label style={btn("white",P.red,{border:`2.5px solid ${P.red}`,textAlign:"center",display:"block",boxSizing:"border-box"})}>📂 {t("Choisir mon fichier","Choose my file")}<input type="file" accept=".json,application/json,text/plain" onChange={restoreFile} style={{display:"none"}}/></label>
@@ -3545,7 +3549,7 @@ function Settings({lang,setLang,soundOn,setSoundOn,audioOn,setAudioOn,darkMode,s
         {!editName?(
           <div onClick={()=>setEditName(true)} role="button" tabIndex={0} onKeyDown={kb(()=>setEditName(true))} style={{...card,display:"flex",alignItems:"center",gap:10,padding:"12px 14px",cursor:"pointer",marginBottom:8}}>
             <span style={{fontSize:22}} aria-hidden="true">✏️</span>
-            <span style={{flex:1,fontSize:"1.05rem",fontWeight:800,color:P.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{`${user?.name||""}${user?.country?" · "+user.country:""}`}</span>
+            <span style={{flex:1,fontSize:"1.05rem",fontWeight:800,color:P.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{[user?.name,user?.country].filter(Boolean).join(" · ")}</span>
             <span style={{color:P.red,fontSize:15,fontWeight:800}}>{en?"Edit":"Modifier"}</span>
           </div>
         ):(
@@ -3968,7 +3972,7 @@ function Hub({user,totalPts,lvl,badges,soundOn,lang,streak,onExplore,onGames,onD
             <span style={{fontSize:14,fontWeight:800,color:"#E8426A"}}>pts</span>
           </div>
         </div>
-        <h1 className="T" style={{margin:`${cv(6,1.4,14)} 0 ${cv(4,0.8,8)}`,position:"relative",fontSize:cv(22,3.4,29),fontWeight:900,color:"white",lineHeight:1.15,textShadow:"0 2px 12px rgba(150,0,40,.25)"}}>{t(`Bonjour ${user.name} ! 👋`,`Hello ${user.name}! 👋`)}</h1>
+        <h1 className="T" style={{margin:`${cv(6,1.4,14)} 0 ${cv(4,0.8,8)}`,position:"relative",fontSize:cv(22,3.4,29),fontWeight:900,color:"white",lineHeight:1.15,textShadow:"0 2px 12px rgba(150,0,40,.25)"}}>{user.name?t(`Bonjour ${user.name} ! 👋`,`Hello ${user.name}! 👋`):t("Bonjour ! 👋","Hello! 👋")}</h1>
         <div style={{position:"relative",display:"flex",gap:6,alignItems:"center",flexWrap:"wrap"}}>
           {user.country&&<span style={chip}>📍 {user.country}</span>}
           <span style={chip}>{lvl.icon} {lvl.label}</span>
@@ -4151,7 +4155,7 @@ export default function App(){
 
   useEffect(()=>{
     const u=Store.load("qd-user");
-    if(u?.name){
+    if(u?.name||u?.anon){
       setUser(u);
       const d=Store.load("qd-data");
       if(d.pts!=null)setTotalPts(d.pts);
@@ -4178,7 +4182,7 @@ export default function App(){
     const navOf={hub:"home",explore:"explore",glossaire:"glossaire",progress:"progress",settings:"settings"};
     const onPop=e=>{
       const st=e.state;if(!st||!st.qd)return;
-      let hasUser=false;try{hasUser=!!JSON.parse(localStorage.getItem("qd-user")||"{}").name;}catch(err){}
+      let hasUser=false;try{{const uu=JSON.parse(localStorage.getItem("qd-user")||"{}");hasUser=!!(uu.name||uu.anon);}}catch(err){}
       if(st.t||((st.qd==="welcome"||st.qd==="onboarding")&&hasUser)){window.history.back();return;}
       if(st.qd===screenRef.current)return;
       navPopRef.current=true;setScreen(st.qd);if(navOf[st.qd])setNavActive(navOf[st.qd]);
@@ -4191,7 +4195,7 @@ export default function App(){
   const cloudTimer=useRef(null);
   const cloudSync=()=>{let code="";try{code=localStorage.getItem(BK_CLOUD)||"";}catch(e){}if(!code||!BK_CODE_RE.test(code))return;bkCloudSave(code).catch(()=>{});};
   useEffect(()=>{
-    if(!user?.name)return;
+    if(!user?.name&&!user?.anon)return;
     clearTimeout(cloudTimer.current);cloudTimer.current=setTimeout(cloudSync,4000);
     return()=>clearTimeout(cloudTimer.current);
   },[totalPts,badges,sessions,unlocked,streak,user]);
@@ -4229,7 +4233,7 @@ export default function App(){
   function toggleSound(){setSoundOn(v=>{const nv=!v;SND.on=nv;Store.save("qd-data",{pts:totalPts,bdg:badges,sess:sessions,unl:unlocked,snd:nv});return nv;});}
 
   function submitOnboarding(name,country){
-    const u={name:name.trim(),country:country.trim()};
+    const u={name:name.trim(),country:country.trim()};if(!u.name)u.anon=true;
     setUser(u);Store.save("qd-user",u);persist(0,[],0,{});
     ga("onboarding",{});SND.play("start");
     scheduleDefiNotif();setScreen("hub");
@@ -4401,6 +4405,7 @@ export default function App(){
 
   const[showDefiModal,setShowDefiModal]=useState(false);
   const[lang,setLang]=useState(()=>localStorage.getItem("hm_lang")||"fr");
+  useEffect(()=>{document.documentElement.lang=lang==="en"?"en":"fr";},[lang]);
   const[quizLevels,setQuizLevels]=useState(()=>{try{return JSON.parse(localStorage.getItem("hm_quiz_levels")||"{}")}catch{return{}}});
   const[quizLevelNum,setQuizLevelNum]=useState(1);
   const[quizLevelCat,setQuizLevelCat]=useState(null);
