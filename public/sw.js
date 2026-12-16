@@ -1,4 +1,4 @@
-const CACHE = "quiz-dignite-v13";
+const CACHE = "quiz-dignite-v14";
 
 // Fichiers essentiels à mettre en cache pour le hors ligne
 const ASSETS = [
@@ -6,8 +6,9 @@ const ASSETS = [
   "/index.html",
   "/favicon.ico",
   "/akissi.png",
-  "/icon-192.png",
-  "/icon-512.png",
+  "/icon-192-v2.png",
+  "/icon-maskable-192-v2.png",
+  "/icon-512-v2.png",
   "/manifest.json"
 ];
 
@@ -67,8 +68,8 @@ self.addEventListener("push", e => {
   const title = data.title || "Quiz Dignité";
   const options = {
     body: data.body || "🌸 Bonsoir ! Ton défi du jour t'attend sur Quiz Dignité.",
-    icon: "/icon-192.png",
-    badge: "/icon-192.png",
+    icon: "/icon-192-v2.png",
+    badge: "/icon-192-v2.png",
     vibrate: [200, 100, 200],
     tag: "defi-du-jour",
     renotify: true,
@@ -122,8 +123,8 @@ function scheduleDefiNotif() {
   setTimeout(() => {
     self.registration.showNotification("Quiz Dignité", {
       body: "🌸 Bonsoir ! Ton défi du jour t'attend sur Quiz Dignité.",
-      icon: "/icon-192.png",
-      badge: "/icon-192.png",
+      icon: "/icon-192-v2.png",
+      badge: "/icon-192-v2.png",
       vibrate: [200, 100, 200],
       tag: "defi-du-jour",
       renotify: true,
