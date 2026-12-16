@@ -28,6 +28,29 @@ const Store = {
 
 const ga = (event, params = {}) => { try { window.gtag?.("event", event, params); } catch(e) {} };
 
+// ── MESURE D'AUDIENCE (Google Analytics) : seulement avec l'accord de l'utilisatrice ──
+const AN_ID="G-WBQXRQ68K3";
+const AN_KEY="hm_analytics";
+const getAnalyticsChoice=()=>{try{return localStorage.getItem(AN_KEY);}catch(e){return null;}};
+const setAnalyticsChoice=c=>{try{localStorage.setItem(AN_KEY,c);}catch(e){} window["ga-disable-"+AN_ID]=(c!=="yes");};
+const loadAnalytics=()=>{
+  if(window.__hmAnLoaded)return;window.__hmAnLoaded=true;
+  window["ga-disable-"+AN_ID]=false;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments);};
+  window.gtag('js',new Date());window.gtag('config',AN_ID);
+  const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+AN_ID;document.head.appendChild(sc);
+};
+const ConsentBanner=({onChoose,en})=>(
+  <div role="dialog" aria-label={en?"Audience measurement choice":"Choix de la mesure d'audience"} style={{position:"fixed",left:12,right:12,bottom:12,zIndex:900,background:"white",borderRadius:20,padding:"16px",boxShadow:"0 10px 30px rgba(232,0,61,.25)",border:"1.5px solid rgba(232,0,61,.15)",maxWidth:480,margin:"0 auto"}}>
+    <p style={{margin:"0 0 12px",fontSize:"1rem",lineHeight:1.5,color:"#4A2040",fontWeight:600}}>{en?"May we measure how the app is used (screens visited, quizzes finished) with Google Analytics? Your first name and your journal are never sent. You can change your mind at any time in Settings.":"Peut-on mesurer comment l'app est utilisée (écrans visités, quiz terminés) avec Google Analytics ? Ton prénom et ton journal ne sont jamais envoyés. Tu peux changer d'avis à tout moment dans les Réglages."}</p>
+    <div style={{display:"flex",gap:8}}>
+      <button onClick={()=>onChoose("no")} style={{flex:1,background:"white",color:"#E8003D",border:"2px solid #E8003D",borderRadius:50,padding:"12px",fontWeight:800,fontSize:"1rem",cursor:"pointer"}}>{en?"Refuse":"Refuser"}</button>
+      <button onClick={()=>onChoose("yes")} style={{flex:1,background:"linear-gradient(135deg,#E8003D,#FF6B9D)",color:"white",border:"none",borderRadius:50,padding:"12px",fontWeight:800,fontSize:"1rem",cursor:"pointer"}}>{en?"Accept":"Accepter"}</button>
+    </div>
+  </div>
+);
+
 // ── SAUVEGARDE DE LA PROGRESSION ─────────────────────────────────
 // 1) Protection : on demande au navigateur de ne pas effacer les données automatiquement.
 // 2) Sauvegarde locale : fichier ou code à garder, rien ne quitte le téléphone.
@@ -2044,7 +2067,7 @@ function PrivacyPage({onBack,lang}){
     ['📱 What the app keeps on your phone','Quiz Dignité has no account and no password. To work, it saves on your phone, in your browser\'s local storage:\n• your first name and country\n• your progress: points, badges, levels, streak, daily challenges, Escape Game\n• your settings: language, dark mode, sound\n• your "I Celebrate Myself" journal entries (if you write any)\nThis information is not sent to ONG Happy Mum\'s.'],
     ['📝 Your "I Celebrate Myself" journal','Your journal stays only on this phone: it is never sent online. Please note: it is not protected by a password or encrypted. Someone who uses your phone could read it, and it is deleted if you clear the site\'s data.'],
     ['💾 Backups','Backup on the phone: if you ask for it, the app creates a file or a code containing your progress. It stays with you. If you tick "include my journal", your journal is in it too: keep it somewhere safe.'],
-    ['🔍 Audience measurement (Google Analytics 4)','We use Google Analytics 4 to understand how the app is used: screens visited, quizzes started and finished, themes chosen, shares, device type, language and approximate country. Google Analytics places cookies (for example "_ga") and a random identifier to tell visits apart. We never send your first name, your answers you type, or your journal. This data is processed by Google, possibly outside Côte d\'Ivoire. You can block these cookies in your browser settings.'],
+    ['🔍 Audience measurement (Google Analytics 4)','We use Google Analytics 4 to understand how the app is used: screens visited, quizzes started and finished, themes chosen, shares, device type, language and approximate country. Google Analytics places cookies (for example "_ga") and a random identifier to tell visits apart. We never send your first name, your answers you type, or your journal. This data is processed by Google, possibly outside Côte d\'Ivoire. You can accept or refuse this measurement at first launch, and change your mind in Settings › Audience measurement. You can also block these cookies in your browser settings.'],
     ['🍪 Cookies','The only cookies used are those of Google Analytics, for audience measurement. No advertising cookies. The app\'s local storage (progress, settings, journal) is used only to make the app work on your phone.'],
     ['👧 Protection of girls','Quiz Dignité is designed for girls and young women aged 10 and above. No account, no email, no health information is requested. If something worries you, talk to a trusted adult or use the SOS & Help screen.'],
     ['🤝 Who handles the data','ONG Happy Mum\'s does not sell or rent any data. Technical providers: Vercel (website hosting), Google (audience measurement).'],
@@ -2054,7 +2077,7 @@ function PrivacyPage({onBack,lang}){
     ['📱 Ce que l\'app garde sur ton téléphone','Quiz Dignité n\'a ni compte ni mot de passe. Pour fonctionner, elle enregistre sur ton téléphone, dans le stockage local de ton navigateur :\n• ton prénom et ton pays\n• ta progression : points, badges, niveaux, série, défis du jour, Escape Game\n• tes réglages : langue, mode sombre, son\n• ton journal « Je me célèbre » (si tu écris dedans)\nCes informations ne sont pas envoyées à l\'ONG Happy Mum\'s.'],
     ['📝 Ton journal « Je me célèbre »','Ton journal reste uniquement sur ce téléphone : il n\'est jamais envoyé sur Internet. Attention : il n\'est pas protégé par un mot de passe ni chiffré. Une personne qui utilise ton téléphone pourrait le lire, et il est effacé si tu effaces les données du site.'],
     ['💾 Sauvegardes','Sauvegarde sur le téléphone : si tu le demandes, l\'app crée un fichier ou un code qui contient ta progression. Il reste chez toi. Si tu coches « inclure mon journal », ton journal est dedans aussi : garde-le en lieu sûr.'],
-    ['🔍 Mesure d\'audience (Google Analytics 4)','Nous utilisons Google Analytics 4 pour comprendre comment l\'app est utilisée : écrans visités, quiz commencés et terminés, thèmes choisis, partages, type d\'appareil, langue et pays approximatif. Google Analytics dépose des cookies (par exemple « _ga ») et un identifiant aléatoire pour distinguer les visites. Nous n\'envoyons jamais ton prénom, les textes que tu écris ni ton journal. Ces données sont traitées par Google, éventuellement hors de Côte d\'Ivoire. Tu peux bloquer ces cookies dans les réglages de ton navigateur.'],
+    ['🔍 Mesure d\'audience (Google Analytics 4)','Nous utilisons Google Analytics 4 pour comprendre comment l\'app est utilisée : écrans visités, quiz commencés et terminés, thèmes choisis, partages, type d\'appareil, langue et pays approximatif. Google Analytics dépose des cookies (par exemple « _ga ») et un identifiant aléatoire pour distinguer les visites. Nous n\'envoyons jamais ton prénom, les textes que tu écris ni ton journal. Ces données sont traitées par Google, éventuellement hors de Côte d\'Ivoire. Tu peux accepter ou refuser cette mesure dès le premier lancement, et changer d\'avis dans Réglages › Mesure d\'audience. Tu peux aussi bloquer ces cookies dans les réglages de ton navigateur.'],
     ['🍪 Cookies','Les seuls cookies utilisés sont ceux de Google Analytics, pour la mesure d\'audience. Aucun cookie publicitaire. Le stockage local de l\'app (progression, réglages, journal) sert uniquement à faire fonctionner l\'app sur ton téléphone.'],
     ['👧 Protection des filles','Quiz Dignité s\'adresse aux filles et jeunes femmes à partir de 10 ans. Aucun compte, aucun e-mail, aucune information de santé n\'est demandée. Si quelque chose t\'inquiète, parles-en à un adulte de confiance ou utilise l\'écran SOS & Aide.'],
     ['🤝 Qui traite les données','L\'ONG Happy Mum\'s ne vend ni ne loue aucune donnée. Prestataires techniques : Vercel (hébergement du site), Google (mesure d\'audience).'],
@@ -2075,7 +2098,7 @@ function PrivacyPage({onBack,lang}){
           <div style={{fontSize:"1.05rem",color:P.text,lineHeight:1.6,whiteSpace:"pre-line",fontWeight:500}}>{x}</div>
         </section>
       ))}
-      <p style={{fontSize:"0.95rem",color:P.muted,textAlign:"center",marginTop:16}}>{t("Dernière mise à jour : octobre 2026 · © ONG Happy Mum's","Last updated: October 2026 · © ONG Happy Mum's")}</p>
+      <p style={{fontSize:"0.95rem",color:P.muted,textAlign:"center",marginTop:16}}>{t("Dernière mise à jour : décembre 2026 · © ONG Happy Mum's","Last updated: December 2026 · © ONG Happy Mum's")}</p>
     </div>
   );
 }
@@ -3426,7 +3449,7 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
   );
 }
 
-function Settings({lang,setLang,soundOn,setSoundOn,audioOn,setAudioOn,darkMode,setDarkMode,user,setUser,onResetProgress,onBack,onNav}){
+function Settings({anChoice,setAnChoice,lang,setLang,soundOn,setSoundOn,audioOn,setAudioOn,darkMode,setDarkMode,user,setUser,onResetProgress,onBack,onNav}){
   const[confirmReset,setConfirmReset]=useState(false);
   const[showBackup,setShowBackup]=useState(false);
   const[editName,setEditName]=useState(false);
@@ -3494,6 +3517,7 @@ function Settings({lang,setLang,soundOn,setSoundOn,audioOn,setAudioOn,darkMode,s
           <Switch icon={soundOn?"🔊":"🔇"} label={en?"Game sounds":"Sons du jeu"} on={soundOn} onToggle={()=>setSoundOn(p=>!p)}/>
           <div style={{width:1,background:"rgba(232,0,61,.08)"}}/>
           <Switch icon="🎤" label={en?"Voice reading":"Lecture vocale"} on={audioOn} onToggle={()=>setAudioOn(p=>!p)}/>
+          <Switch icon="📊" label={en?"Audience measurement":"Mesure d'audience"} on={anChoice==="yes"} onToggle={()=>{const c=anChoice==="yes"?"no":"yes";setAnalyticsChoice(c);if(c==="yes")loadAnalytics();setAnChoice(c);}}/>
         </div>
       </div>
 
@@ -4101,6 +4125,8 @@ export default function App(){
   const[newBadges,setNewBadges]=useState([]);
   const[profilResult,setProfilResult]=useState(null);
   const[soundOn,setSoundOn]=useState(true);
+  const[anChoice,setAnChoice]=useState(getAnalyticsChoice);
+  useEffect(()=>{if(anChoice==="yes")loadAnalytics();},[]);
   const[audioOn,setAudioOn]=useState(true);
   const[darkMode,setDarkMode]=useState(()=>localStorage.getItem("hm_dark")==="1");
   const[navActive,setNavActive]=useState("home");
@@ -4466,7 +4492,8 @@ export default function App(){
         {screen==="quiz_results"&&<QuizResults profile={profile} category={category} levelNum={quizLevelNum} finalScore={quizScore} qLen={quizQLen} totalPts={totalPts} lvl={lvl} newBadges={newBadges} storyDataUrl={storyDataUrl} userName={user?.name||''} lang={lang} streak={streak} onReplay={()=>startQuiz(profile,category,quizLevelNum)} onHome={()=>{setNewBadges([]);setScreen("explore");setNavActive("explore");}} onShareWA={shareWA} onNextLevel={(nextLv)=>{startQuiz(profile,category,nextLv);}}/>}
 
         {screen==="celebrate"&&<JeMeCelebre lang={lang} onBack={()=>{setScreen("hub");setNavActive("home");}}/>}
-        {screen==="settings"&&<Settings lang={lang} setLang={setLang} soundOn={soundOn} setSoundOn={setSoundOn} audioOn={audioOn} setAudioOn={setAudioOn} darkMode={darkMode} setDarkMode={setDarkMode} user={user} setUser={setUser} onResetProgress={resetProgress} onBack={(dest)=>{if(dest==="about"||dest==="privacy"||dest==="sources"){setScreen(dest);}else{setScreen("hub");}}} onNav={goNav}/>}
+        {anChoice===null&&<ConsentBanner en={lang==="en"} onChoose={c=>{setAnalyticsChoice(c);if(c==="yes")loadAnalytics();setAnChoice(c);}}/>}
+        {screen==="settings"&&<Settings anChoice={anChoice} setAnChoice={setAnChoice} lang={lang} setLang={setLang} soundOn={soundOn} setSoundOn={setSoundOn} audioOn={audioOn} setAudioOn={setAudioOn} darkMode={darkMode} setDarkMode={setDarkMode} user={user} setUser={setUser} onResetProgress={resetProgress} onBack={(dest)=>{if(dest==="about"||dest==="privacy"||dest==="sources"){setScreen(dest);}else{setScreen("hub");}}} onNav={goNav}/>}
         {screen==="matrimoine"&&<Suspense fallback={<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:56}} className="pulse">👑</div></div>}><Matrimoine lang={lang} onExit={()=>{setScreen("hub");setNavActive("home");window.scrollTo(0,0);}}/></Suspense>}
         {screen==="escape"&&<EscapeGame lang={lang} onBack={()=>{setScreen("games_hub");window.scrollTo(0,0);}}/>}
         {screen==="games_hub"&&<GamesHub soundOn={soundOn} toggleSound={toggleSound} unlocked={unlocked} lang={lang} onGame={startGame} onEscape={()=>{setScreen("escape");window.scrollTo(0,0);}} onBack={()=>setScreen("hub")}/>}
@@ -4599,7 +4626,7 @@ export default function App(){
             {/* Urgence immédiate — numéros ivoiriens */}
             <div style={{fontSize:14,fontWeight:900,color:P.red,textTransform:"uppercase",letterSpacing:1,marginBottom:8}}>🆘 {lang==="en"?"Immediate emergency — Côte d'Ivoire":"Urgence immédiate — Côte d'Ivoire"}</div>
             {[
-              {n:"111",l:lang==="en"?"Police Secours":"Police Secours",i:"👮"},
+              {n:"111",l:lang==="en"?"Police Secours (emergency police)":"Police Secours",i:"👮"},
               {n:"110",l:lang==="en"?"National Police":"Police Nationale",i:"🚔"},
               {n:"180",l:lang==="en"?"Fire Brigade":"Sapeurs-Pompiers",i:"🚒"},
               {n:"185",l:lang==="en"?"Emergency Medical (SAMU)":"SAMU — Urgences médicales",i:"🏥"},
@@ -4615,8 +4642,7 @@ export default function App(){
             <div style={{fontSize:14,fontWeight:900,color:P.red,textTransform:"uppercase",letterSpacing:1,margin:"16px 0 8px"}}>💜 {lang==="en"?"Violence & Child Protection":"Violence & Protection de l'enfant"}</div>
             {[
               {n:"1308",l:lang==="en"?"SOS Violence — free, 24/7":"SOS Violences — gratuit, 24h/24",i:"🆘"},
-              {n:"116",l:lang==="en"?"Allô Enfant — Child Protection":"Allô Enfant en Danger",i:"👶"},
-              {n:"115",l:lang==="en"?"Gendarmerie Nationale":"Gendarmerie Nationale",i:"🪖"},
+              {n:"116",l:lang==="en"?"Allô Enfant (child protection)":"Allô Enfant en Danger",i:"👶"},
             ].map(n=>(
               <button key={n.n} onClick={()=>window.open(`tel:${n.n}`)} style={{background:`linear-gradient(135deg,${P.red},${P.rose})`,borderRadius:16,padding:"13px 16px",marginBottom:8,display:"flex",alignItems:"center",gap:12,color:"white",cursor:"pointer",border:"none",width:"100%",textAlign:"left",boxShadow:"0 4px 16px rgba(232,0,61,.2)"}}>
                 <span style={{fontSize:"1.4rem"}} role="img" aria-label={n.l}>{n.i}</span>
@@ -4639,8 +4665,8 @@ export default function App(){
             <div style={{background:"rgba(245,166,35,.08)",border:"1px solid rgba(245,166,35,.3)",borderRadius:12,padding:"10px 14px",marginBottom:12}}>
               <p style={{fontSize:14,color:"#996600",margin:0,lineHeight:1.6,fontWeight:600}}>
                 {lang==="en"
-                  ?"📍 Numbers for Côte d'Ivoire. Source for 1308: Ministry of Women, Family and Children (famille.gouv.ci). List updated October 2026. If you are in another country, call your local emergency services."
-                  :"📍 Numéros pour la Côte d'Ivoire. Source pour le 1308 : Ministère de la Femme, de la Famille et de l'Enfant (famille.gouv.ci). Liste mise à jour en octobre 2026. Si tu es dans un autre pays, contacte les services d'urgence locaux."}
+                  ?"📍 Numbers for Côte d'Ivoire. Source for 1308: Ministry of Women, Family and Children (famille.gouv.ci). If you are in another country, call your local emergency services."
+                  :"📍 Numéros pour la Côte d'Ivoire. Source pour le 1308 : Ministère de la Femme, de la Famille et de l'Enfant (famille.gouv.ci). Si tu es dans un autre pays, contacte les services d'urgence locaux."}
               </p>
             </div>
 
@@ -4661,7 +4687,7 @@ export default function App(){
         {screen==="sources"&&(
           <div style={{padding:"16px 16px 88px"}}>
             <button onClick={()=>setScreen(navActive==="settings"?"settings":"sos")} style={{background:"white",border:`1.5px solid rgba(232,0,61,.2)`,borderRadius:12,padding:"7px 14px",fontSize:16,color:P.red,fontWeight:800,marginBottom:16}}>← {lang==="en"?"Back":"Retour"}</button>
-            <div className="T" style={{fontSize:"1.2rem",fontWeight:800,color:P.red,marginBottom:6}}>📚 {lang==="en"?"Sources & References":"Sources & Références"}</div>
+            <h1 className="T" style={{fontSize:"1.2rem",fontWeight:800,color:P.red,margin:"0 0 6px"}}>📚 {lang==="en"?"Sources & References":"Sources & Références"}</h1>
             <p style={{fontSize:16,color:P.muted,marginBottom:16,lineHeight:1.65}}>{lang==="en"?"Quiz Dignité's content is based on the following recognised sources:":"Le contenu de Quiz Dignité s'appuie sur les sources reconnues suivantes :"}</p>
             {[
               {org:"OMS / WHO — Menstrual health",desc:lang==="en"?"World Health Organization — Menstrual health fact sheet":"Organisation mondiale de la Santé — Fiche d'information sur la santé menstruelle",url:"https://www.who.int/news-room/fact-sheets/detail/menstrual-health"},
