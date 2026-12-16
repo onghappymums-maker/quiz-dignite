@@ -618,6 +618,7 @@ function RetiensGame({ ui, lang, tH, onBack, onOpen }) {
           <div className="mat-note">{ui.retMsg(score, qs.length)}</div>
           <button className="mat-btn is-inline" onClick={() => { setSeed(Date.now()); setStep(0); setScore(0); setPicked(null); }}>{ui.retAgain}</button>
         </div>
+        <StageFoot src="/akissi-joie.png" ui={ui} />
       </>
     );
   }
@@ -640,13 +641,13 @@ function RetiensGame({ ui, lang, tH, onBack, onOpen }) {
         <h3>🧠 {ui.retRound(step + 1, qs.length)}</h3>
         <p className="mat-miniq">{q.q}</p>
         <div className="mat-options">
-          {order.map((original) => {
+          {order.map((original, pos) => {
             let cls = "";
             if (answered && original === q.answer) cls = "is-right";
             else if (answered && original === picked) cls = "is-wrong";
             return (
               <button key={original} className={`mat-option ${cls}`} onClick={() => pick(original)} disabled={answered}>
-                {q.options[original]}
+                <b aria-hidden="true">{"ABCD"[pos]}</b>{q.options[original]}
               </button>
             );
           })}
@@ -677,22 +678,28 @@ function MiniQuiz({ id, quiz, ui, onPerfect }) {
 
   if (step === -1) {
     return (
+      <>
       <div className="mat-card mat-mini">
         <h3>🧠 {ui.miniQuiz}</h3>
         <button className="mat-btn is-inline" onClick={() => setStep(0)}>{ui.miniStart}</button>
       </div>
+      <StageFoot src="/akissi-reflexion.png" ui={ui} />
+      </>
     );
   }
 
   if (step >= quiz.length) {
     const perfect = score === quiz.length;
     return (
+      <>
       <div className="mat-card mat-mini">
         <h3>🧠 {ui.miniQuiz}</h3>
         <p className="mat-score" role="status">{ui.miniScore(score, quiz.length)}</p>
         {perfect && <div className="mat-note">{ui.miniPerfect}</div>}
         <button className="mat-btn is-inline is-ghost" onClick={() => { setStep(0); setScore(0); setPicked(null); }}>{ui.miniRetry}</button>
       </div>
+      <StageFoot src="/akissi-joie.png" ui={ui} />
+      </>
     );
   }
 
@@ -723,13 +730,13 @@ function MiniQuiz({ id, quiz, ui, onPerfect }) {
       <h3>🧠 {ui.miniQuiz} · {step + 1}/{quiz.length}</h3>
       <p className="mat-miniq">{q.q}</p>
       <div className="mat-options">
-        {order.map((original) => {
+        {order.map((original, pos) => {
           let cls = "";
           if (answered && original === q.answer) cls = "is-right";
           else if (answered && original === picked) cls = "is-wrong";
           return (
             <button key={original} className={`mat-option ${cls}`} onClick={() => pick(original)} disabled={answered}>
-              {q.options[original]}
+              <b aria-hidden="true">{"ABCD"[pos]}</b>{q.options[original]}
             </button>
           );
         })}
@@ -877,6 +884,7 @@ function GuessGame({ ui, tH, tF, onBack, onFound, onOpen }) {
           <p className="mat-small">{ui.guessBest(Math.max(best, score))} / {max}</p>
         </div>
         <button className="mat-btn" onClick={start}>{ui.guessAgain}</button>
+        <StageFoot src="/akissi-joie.png" ui={ui} />
       </>
     );
   }
