@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { QUESTIONS, FAMILIES, FAMILY_ORDER, HEROINES, BADGES, computeResult } from "./matrimoineData";
 import { EN } from "./matrimoineData.en";
 import { FICHES, SECTIONS, statutOf, STATUT_LABEL } from "./fiches";
+import { RETIENS } from "./fiches/retiens";
 import { PORTRAITS } from "./portraits";
 import {
   UI_EXTRA, TEACHER_KEY, ERA_ORDER, eraOf, Timeline, SourcesCard, SaveCode,
@@ -60,6 +61,12 @@ const UI = {
     guessWrong: "Ce n'est pas elle. Voici un autre indice.", guessLost: "Dommage ! C'était :",
     guessNext: "Héroïne suivante", guessEnd: "Voir mon score", guessScore: (s, t) => `Ton score : ${s} / ${t}`,
     guessBest: (b) => `Ton meilleur score : ${b}`, guessAgain: "Rejouer", seeFiche: "Voir sa fiche",
+    retTitle: "Ce que je retiens", retSub: "10 questions sur plusieurs héroïnes",
+    retIntro: "10 questions tirées des fiches. Après chaque réponse, une courte explication t'aide à retenir.",
+    retStart: "Commencer", retRound: (n, t) => `Question ${n} sur ${t}`, retNext: "Question suivante", retEnd: "Voir mon score",
+    retScore: (s, t) => `Tu as retenu ${s} réponse${s > 1 ? "s" : ""} sur ${t}.`,
+    retMsg: (s, t) => (s === t ? "Parfait, tu as tout retenu !" : s >= t * 0.7 ? "Très bien ! Relis quelques fiches pour aller encore plus loin." : "Chaque fiche lue t'aidera à retenir davantage. Rejoue quand tu veux !"),
+    retAgain: "Rejouer",
     listen: "Écouter son histoire", pause: "Pause", resume: "Reprendre", stop: "Arrêter",
     noVoice: "La lecture à voix haute n'est pas disponible sur cet appareil.",
   },
@@ -94,6 +101,12 @@ const UI = {
     guessWrong: "That's not her. Here's another clue.", guessLost: "Too bad! It was:",
     guessNext: "Next heroine", guessEnd: "See my score", guessScore: (s, t) => `Your score: ${s} / ${t}`,
     guessBest: (b) => `Your best score: ${b}`, guessAgain: "Play again", seeFiche: "See her profile",
+    retTitle: "What I remember", retSub: "10 questions about several heroines",
+    retIntro: "10 questions taken from the profiles. After each answer, a short explanation helps you remember.",
+    retStart: "Start", retRound: (n, t) => `Question ${n} of ${t}`, retNext: "Next question", retEnd: "See my score",
+    retScore: (s, t) => `You remembered ${s} answer${s > 1 ? "s" : ""} out of ${t}.`,
+    retMsg: (s, t) => (s === t ? "Perfect, you remembered everything!" : s >= t * 0.7 ? "Well done! Read a few more profiles to go even further." : "Every profile you read will help you remember more. Play again whenever you like!"),
+    retAgain: "Play again",
     listen: "Listen to her story", pause: "Pause", resume: "Resume", stop: "Stop",
     noVoice: "Read-aloud is not available on this device.",
   },
@@ -152,6 +165,7 @@ export default function Matrimoine({ lang = "fr", onExit }) {
   const [from, setFrom] = useState("library");
   const [discovered, setDiscovered] = useState(() => load(STORAGE_KEY));
   const [toast, setToast] = useState("");
+  const [retOn, setRetOn] = useState(false); // « Ce que je retiens » garde sa partie quand on ouvre une fiche
   const [gameOn, setGameOn] = useState(false); // la partie reste en mémoire quand on ouvre une fiche
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("ALL");
@@ -281,6 +295,11 @@ export default function Matrimoine({ lang = "fr", onExit }) {
         <button className="mat-card mat-tile" onClick={() => setView("library")}>
           <div className="mat-ico">📖</div>
           <div><h3>{ui.libTitle}</h3><p>{ui.libSub}</p></div>
+          <div className="mat-chev">›</div>
+        </button>
+        <button className="mat-card mat-tile" onClick={() => { setRetOn(true); setView("retiens"); }}>
+          <div className="mat-ico">🧠</div>
+          <div><h3>{ui.retTitle}</h3><p>{ui.retSub}</p></div>
           <div className="mat-chev">›</div>
         </button>
         <Passport />
@@ -447,6 +466,12 @@ export default function Matrimoine({ lang = "fr", onExit }) {
   return (
     <div className="mat-app">
       {screen}
+      {retOn && (
+        <div style={{ display: view === "retiens" ? "block" : "none" }}>
+          <RetiensGame key={lang} ui={ui} lang={lang} tH={tH}
+            onBack={() => { setRetOn(false); setView("home"); }} onOpen={(id) => openHeroine(id, "retiens")} />
+        </div>
+      )}
       {gameOn && (
         <div style={{ display: view === "guess" ? "block" : "none" }}>
           <GuessGame
@@ -516,6 +541,99 @@ function HeroinePage({ h, f, fiche, ui, ux, teacher, isEn, lang, seen, onBack, o
         <MiniQuiz key={h.id} id={h.id} quiz={fiche.quiz} ui={ui} onPerfect={onPerfect} />
       </div>
     </div>
+  );
+}
+
+/* « Ce que je retiens » : 10 questions tirées au hasard parmi RETIENS, réponses mélangées */
+const RET_N = 10;
+// Vrai mélange au hasard (la bonne réponse peut tomber à n'importe quelle place)
+function randomOrder(n) {
+  const idx = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  return idx;
+}
+
+function RetiensGame({ ui, lang, tH, onBack, onOpen }) {
+  const pool = RETIENS[lang] || RETIENS.fr;
+  const [seed, setSeed] = useState(() => Date.now());
+  const [step, setStep] = useState(-1); // -1 = intro, 0..n-1 = questions, n = score
+  const [picked, setPicked] = useState(null);
+  const [score, setScore] = useState(0);
+  const qs = useMemo(() => randomOrder(pool.length).slice(0, RET_N).map((i) => pool[i]), [pool, seed]);
+  const orders = useMemo(() => qs.map((q) => randomOrder(q.options.length)), [qs]);
+
+  const back = <button className="mat-back" onClick={onBack}>{ui.back}</button>;
+
+  if (step === -1) {
+    return (
+      <>
+        {back}
+        <div className="mat-libhead"><h1>🧠 {ui.retTitle}</h1><p>{ui.retIntro}</p></div>
+        <button className="mat-btn" onClick={() => setStep(0)}>{ui.retStart}</button>
+      </>
+    );
+  }
+
+  if (step >= qs.length) {
+    return (
+      <>
+        {back}
+        <div className="mat-card mat-mini">
+          <h3>🧠 {ui.retTitle}</h3>
+          <p className="mat-score" role="status">{ui.retScore(score, qs.length)}</p>
+          <div className="mat-note">{ui.retMsg(score, qs.length)}</div>
+          <button className="mat-btn is-inline" onClick={() => { setSeed(Date.now()); setStep(0); setScore(0); setPicked(null); }}>{ui.retAgain}</button>
+        </div>
+      </>
+    );
+  }
+
+  const q = qs[step];
+  const order = orders[step];
+  const answered = picked !== null;
+  const h = HEROINES.find((x) => x.id === q.id);
+
+  function pick(original) {
+    if (answered) return;
+    setPicked(original);
+    if (original === q.answer) setScore((s) => s + 1);
+  }
+
+  return (
+    <>
+      {back}
+      <div className="mat-card mat-mini">
+        <h3>🧠 {ui.retRound(step + 1, qs.length)}</h3>
+        <p className="mat-miniq">{q.q}</p>
+        <div className="mat-options">
+          {order.map((original) => {
+            let cls = "";
+            if (answered && original === q.answer) cls = "is-right";
+            else if (answered && original === picked) cls = "is-wrong";
+            return (
+              <button key={original} className={`mat-option ${cls}`} onClick={() => pick(original)} disabled={answered}>
+                {q.options[original]}
+              </button>
+            );
+          })}
+        </div>
+        {answered && (
+          <>
+            <p className={`mat-verdict ${picked === q.answer ? "is-right" : "is-wrong"}`} role="status">
+              {picked === q.answer ? ui.right : `${ui.wrong} ${ui.answerWas} ${q.options[q.answer]}`}
+            </p>
+            <p className="mat-small">{q.why}</p>
+            <button className="mat-btn is-inline" onClick={() => { setPicked(null); setStep(step + 1); }}>
+              {step === qs.length - 1 ? ui.retEnd : ui.retNext}
+            </button>
+            {h && <button className="mat-btn is-inline is-ghost" onClick={() => onOpen(h.id)}>{ui.seeFiche} · {tH(h).nom}</button>}
+          </>
+        )}
+      </div>
+    </>
   );
 }
 

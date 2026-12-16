@@ -23,7 +23,7 @@ export const UI_EXTRA = {
     saveText: "Tu changes de téléphone ? Copie ton code et garde-le (dans tes notes ou sur WhatsApp). Sur le nouveau téléphone, colle-le ici.",
     saveShow: "Voir mon code", saveCopy: "Copier le code", saveCopied: "Code copié !",
     restoreLabel: "Coller un code", restoreBtn: "Restaurer", restoreOk: (n) => `Passeport restauré : ${n} héroïne${n > 1 ? "s" : ""}.`,
-    restoreBad: "Ce code ne fonctionne pas. Vérifie qu'il est complet (21 caractères).",
+    restoreBad: "Ce code ne fonctionne pas. Vérifie qu'il est complet (28 caractères, ou 21 pour un ancien code).",
     shareImg: "Partager mon image", shareText: "Partager le texte", shareMaking: "Préparation de l'image…",
     shareSaved: "Image enregistrée. Tu peux la publier en story !",
     imgLike: "Je ressemble à…", imgAsk: "Et toi, à quelle héroïne africaine ressembles-tu ?",
@@ -54,7 +54,7 @@ export const UI_EXTRA = {
     saveText: "Changing phones? Copy your code and keep it (in your notes or on WhatsApp). On the new phone, paste it here.",
     saveShow: "Show my code", saveCopy: "Copy the code", saveCopied: "Code copied!",
     restoreLabel: "Paste a code", restoreBtn: "Restore", restoreOk: (n) => `Passport restored: ${n} heroine${n > 1 ? "s" : ""}.`,
-    restoreBad: "This code doesn't work. Check that it is complete (21 characters).",
+    restoreBad: "This code doesn't work. Check that it is complete (28 characters, or 21 for an older code).",
     shareImg: "Share my picture", shareText: "Share as text", shareMaking: "Preparing the picture…",
     shareSaved: "Picture saved. You can post it as a story!",
     imgLike: "I'm like…", imgAsk: "Which African heroine are you like?",
@@ -145,13 +145,20 @@ export function SourcesCard({ id, ux }) {
 
 /* ------------------------------------------------------------------ */
 /* Code de sauvegarde                                                  */
-/* 45 héroïnes découvertes + 45 mini-quiz réussis + record, en 21      */
-/* caractères lisibles (pas de 0/O ni de 1/I/L pour éviter les erreurs) */
+/* Version 2 (déc. 2026) : 64 places d'héroïnes + 64 mini-quiz + record */
+/* = 133 bits, en 27 signes + 1 de contrôle (28 caractères).           */
+/* Les anciens codes de 21 caractères (45 héroïnes) restent lisibles.  */
+/* L'ordre des héroïnes = ordre de HEROINES : on ajoute toujours à la  */
+/* fin de la liste, sans jamais en retirer ni en déplacer.             */
+/* Signes lisibles (pas de 0/O ni de 1/I/L pour éviter les erreurs).   */
 /* ------------------------------------------------------------------ */
 
 const B32 = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"; // 31 signes sans ambiguïté
 const BASE = BigInt(B32.length);
-const PAYLOAD = 20; // 2 × 45 bits + 5 bits de record (95 bits) tiennent dans 20 signes en base 31
+const PAYLOAD_V1 = 20; // ancien format : 2 × 45 bits + 5 bits de record (95 bits)
+const SLOTS_V1 = 45;
+const PAYLOAD = 27; // nouveau format : 2 × 64 bits + 5 bits de record (133 bits)
+const SLOTS = 64;
 
 // Signe de contrôle : repère une faute de frappe
 const checkChar = (s) => B32[[...s].reduce((a, c, i) => a + B32.indexOf(c) * (i + 1), 0) % 31];
@@ -167,8 +174,8 @@ export function encodeSave(discovered) {
   try { rec = Math.min(31, +localStorage.getItem(GUESS_KEY) || 0); } catch { /* rien */ }
   let n = 0n;
   ids.forEach((id, i) => { if (discovered.includes(id)) n |= 1n << BigInt(i); });
-  ids.forEach((id, i) => { if (quiz.includes(id)) n |= 1n << BigInt(45 + i); });
-  n |= BigInt(rec) << 90n;
+  ids.forEach((id, i) => { if (quiz.includes(id)) n |= 1n << BigInt(SLOTS + i); });
+  n |= BigInt(rec) << BigInt(2 * SLOTS);
   let out = "";
   for (let i = 0; i < PAYLOAD; i++) { out = B32[Number(n % BASE)] + out; n /= BASE; }
   out += checkChar(out);
@@ -177,15 +184,18 @@ export function encodeSave(discovered) {
 
 export function decodeSave(code) {
   const raw = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if (raw.length !== PAYLOAD + 1 || [...raw].some((c) => !B32.includes(c))) return null;
-  const body = raw.slice(0, PAYLOAD);
-  if (raw[PAYLOAD] !== checkChar(body)) return null;
+  const v1 = raw.length === PAYLOAD_V1 + 1;
+  const len = v1 ? PAYLOAD_V1 : PAYLOAD;
+  const slots = v1 ? SLOTS_V1 : SLOTS;
+  if (raw.length !== len + 1 || [...raw].some((c) => !B32.includes(c))) return null;
+  const body = raw.slice(0, len);
+  if (raw[len] !== checkChar(body)) return null;
   let n = 0n;
   for (const c of body) n = n * BASE + BigInt(B32.indexOf(c));
-  const ids = HEROINES.map((h) => h.id);
+  const ids = HEROINES.map((h) => h.id).slice(0, slots);
   const discovered = ids.filter((_, i) => (n >> BigInt(i)) & 1n);
-  const quiz = ids.filter((_, i) => (n >> BigInt(45 + i)) & 1n);
-  const record = Number((n >> 90n) & 31n);
+  const quiz = ids.filter((_, i) => (n >> BigInt(slots + i)) & 1n);
+  const record = Number((n >> BigInt(2 * slots)) & 31n);
   return { discovered, quiz, record };
 }
 
@@ -223,7 +233,7 @@ export function SaveCode({ discovered, onRestore, ux, toast }) {
         : <button className="mat-btn is-inline is-ghost" onClick={() => setCode(encodeSave(discovered))}>{ux.saveShow}</button>}
       <label className="mat-field">
         <span>{ux.restoreLabel}</span>
-        <input value={input} onChange={(e) => { setInput(e.target.value); setMsg(""); }} placeholder="XXXXXXX-XXXXXXX-XXXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck="false" />
+        <input value={input} onChange={(e) => { setInput(e.target.value); setMsg(""); }} placeholder="XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck="false" />
       </label>
       <button className="mat-btn is-inline" onClick={restore} disabled={!input.trim()}>{ux.restoreBtn}</button>
       <p className="mat-small" role="status" aria-live="polite">{msg}</p>

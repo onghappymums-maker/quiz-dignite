@@ -517,7 +517,67 @@ export const SOURCES = {
    "label": "Wikipedia (EN)",
    "url": "https://en.wikipedia.org/wiki/Aïcha_Chenna"
   }
+ ],
+ "yennenga": [
+  {
+   "label": "Wikipédia (EN)",
+   "url": "https://en.wikipedia.org/wiki/Yennenga"
+  },
+  {
+   "label": "Royaumes mossi (Wikipédia EN)",
+   "url": "https://en.wikipedia.org/wiki/Mossi_Kingdoms"
+  }
+ ],
+ "nandi": [
+  {
+   "label": "Wikipédia (EN)",
+   "url": "https://en.wikipedia.org/wiki/Nandi_(mother_of_Shaka)"
+  },
+  {
+   "label": "South African History Online : Shaka",
+   "url": "https://sahistory.org.za/st/people/shaka-zulu"
+  }
+ ],
+ "ranavalona": [
+  {
+   "label": "Wikipédia (EN)",
+   "url": "https://en.wikipedia.org/wiki/Ranavalona_III"
+  },
+  {
+   "label": "La couronne de Ranavalona III (Wikipédia EN)",
+   "url": "https://en.wikipedia.org/wiki/Crown_of_Ranavalona_III"
+  }
+ ],
+ "hangbe": [
+  {
+   "label": "Wikipédia (EN)",
+   "url": "https://en.wikipedia.org/wiki/Hangbe"
+  },
+  {
+   "label": "Akaba du Dahomey (Wikipédia EN)",
+   "url": "https://en.wikipedia.org/wiki/Akaba_of_Dahomey"
+  }
+ ],
+ "saba": [
+  {
+   "label": "Reine de Saba (Wikipédia EN)",
+   "url": "https://en.wikipedia.org/wiki/Queen_of_Sheba"
+  },
+  {
+   "label": "Kebra Nagast (Wikipédia EN)",
+   "url": "https://en.wikipedia.org/wiki/Kebra_Nagast"
+  },
+  {
+   "label": "World History Encyclopedia : la descendance salomonienne",
+   "url": "https://www.worldhistory.org/trans/fr/2-1875/descendance-salomonienne-dans-lhistoire-de-lethiop/"
+  }
+ ],
+ "muhumusa": [
+  {
+   "label": "Wikipédia (EN)",
+   "url": "https://en.wikipedia.org/wiki/Muhumusa"
+  }
  ]
 };
 
-export const ANNEE = {"nzinga": 1624, "taytu": 1896, "hatchepsout": -1479, "ndate": 1855, "ellen": 2006, "yaa": 1900, "sarraounia": 1899, "kahina": 690, "lalla": 1857, "djamila": 1957, "muthoni": 1955, "amina": 1576, "pokou": 1730, "aline": 1942, "nehanda": 1896, "kimpa": 1704, "wangari": 1977, "marie_kore": 1949, "funmilayo": 1946, "bibi_titi": 1955, "huda": 1923, "aoua": 1959, "leymah": 2003, "graca": 1975, "mariama": 1979, "makeba": 1963, "chimamanda": 2012, "nawal": 1972, "awa": 1978, "fatou_sow": 1988, "tawhida": 1936, "aminata": 1997, "maxeke": 1918, "gambo_sawaba": 1950, "joyce_banda": 2012, "zohra_drif": 1956, "fatima_mernissi": 1975, "mabel_dove": 1954, "angelique_kidjo": 2008, "casely_hayford": 1923, "lolosoli": 1990, "dagri_diabate": 1975, "okonjo_iweala": 2021, "sahle_work": 2018, "aicha_chenna": 1985};
+export const ANNEE = {"nzinga": 1624, "taytu": 1896, "hatchepsout": -1479, "ndate": 1855, "ellen": 2006, "yaa": 1900, "sarraounia": 1899, "kahina": 690, "lalla": 1857, "djamila": 1957, "muthoni": 1955, "amina": 1576, "pokou": 1730, "aline": 1942, "nehanda": 1896, "kimpa": 1704, "wangari": 1977, "marie_kore": 1949, "funmilayo": 1946, "bibi_titi": 1955, "huda": 1923, "aoua": 1959, "leymah": 2003, "graca": 1975, "mariama": 1979, "makeba": 1963, "chimamanda": 2012, "nawal": 1972, "awa": 1978, "fatou_sow": 1988, "tawhida": 1936, "aminata": 1997, "maxeke": 1918, "gambo_sawaba": 1950, "joyce_banda": 2012, "zohra_drif": 1956, "fatima_mernissi": 1975, "mabel_dove": 1954, "angelique_kidjo": 2008, "casely_hayford": 1923, "lolosoli": 1990, "dagri_diabate": 1975, "okonjo_iweala": 2021, "sahle_work": 2018, "aicha_chenna": 1985, "yennenga": 1200, "nandi": 1816, "ranavalona": 1883, "hangbe": 1716, "saba": -950, "muhumusa": 1911};

@@ -6,12 +6,17 @@ export const STATUT = {
   kahina: "mixte",
   amina: "mixte",
   sarraounia: "mixte",
+  yennenga: "oral",
+  nandi: "mixte",
+  hangbe: "mixte",
+  saba: "legende",
 };
 
 export const STATUT_LABEL = {
   etabli: { fr: "📜 Faits historiques documentés", en: "📜 Documented historical facts" },
   mixte: { fr: "📜🗣️ Faits historiques et tradition orale", en: "📜🗣️ Historical facts and oral tradition" },
   oral: { fr: "🗣️ Récit de la tradition orale", en: "🗣️ Story from oral tradition" },
+  legende: { fr: "📖 Légende et textes religieux", en: "📖 Legend and religious texts" },
 };
 
 export const CONTEXTE = {
@@ -72,6 +77,12 @@ export const CONTEXTE = {
     fatima_mernissi: "Le Maroc est un protectorat français de 1912 à 1956. Dans les grandes familles traditionnelles de Fès, les femmes vivent souvent dans la maison familiale sans pouvoir sortir librement. Les nationalistes ouvrent alors des écoles, y compris pour les filles.",
     casely_hayford: "Freetown, en Sierra Leone, a été fondée à la fin du XVIIIe siècle pour accueillir des esclaves libérés. Leurs descendants, les Krio, forment une élite instruite, mais l'école des filles sert surtout à en faire de « bonnes épouses ».",
     dagri_diabate: "Après l'indépendance de 1960, la Côte d'Ivoire de Félix Houphouët-Boigny connaît une forte croissance, surnommée le « miracle ivoirien ». Les femmes restent pourtant rares à l'université et aux postes de pouvoir. Le multipartisme revient en 1990.",
+    yennenga: "Au nord du Ghana actuel, le royaume de Dagbon est dirigé par des chefs guerriers. L'histoire de Yennenga vient de la tradition orale mossi, qui la situe selon les versions entre le XIe et le XVe siècle.",
+    nandi: "À la fin du XVIIIe siècle, au sud-est de l'Afrique, de nombreux clans nguni vivent côte à côte et se disputent terres et troupeaux. Les Zoulous ne forment alors qu'un petit clan.",
+    ranavalona: "À la fin du XIXe siècle, le royaume merina contrôle une grande partie de Madagascar depuis Antananarivo. La France, déjà installée dans l'océan Indien, veut faire de l'île une colonie.",
+    hangbe: "Au début du XVIIIe siècle, le royaume du Dahomey, gouverné depuis Abomey, s'agrandit par la guerre face à ses voisins. Ce que l'on sait de cette période vient en grande partie de la tradition orale.",
+    saba: "Il y a environ 3 000 ans, le royaume de Saba, au sud de la péninsule Arabique (Yémen actuel), s'enrichit grâce au commerce de l'encens et des épices. L'Éthiopie, de l'autre côté de la mer Rouge, a des liens très anciens avec cette région.",
+    muhumusa: "Au début du XXe siècle, la région des Grands Lacs est partagée entre colons allemands et britanniques. Au Rwanda, le roi Musinga s'appuie sur les Allemands, et beaucoup d'habitants se tournent vers le culte de Nyabingi.",
   },
 
   en: {
@@ -125,5 +136,11 @@ export const CONTEXTE = {
     fatima_mernissi: "Morocco was a French protectorate from 1912 to 1956. In the great traditional families of Fez, women often lived in the family home without being free to go out. Nationalists then opened schools, including for girls.",
     casely_hayford: "Freetown, in Sierra Leone, was founded in the late 18th century to take in freed slaves. Their descendants, the Krio, formed an educated elite, but girls' schooling mainly aimed to make them \"good wives\".",
     dagri_diabate: "After independence in 1960, Félix Houphouët-Boigny's Côte d'Ivoire enjoyed strong growth, nicknamed the \"Ivorian miracle\". Yet women remained rare at university and in positions of power. Multiparty politics returned in 1990.",
+    yennenga: "In what is now northern Ghana, the kingdom of Dagbon is ruled by warrior chiefs. Yennenga's story comes from Mossi oral tradition, which places her, depending on the version, between the 11th and 15th centuries.",
+    nandi: "In the late 18th century, in south-eastern Africa, many Nguni clans live side by side and compete for land and cattle. The Zulu are then only a small clan.",
+    ranavalona: "In the late 19th century, the Merina kingdom controls much of Madagascar from Antananarivo. France, already present in the Indian Ocean, wants to turn the island into a colony.",
+    hangbe: "In the early 18th century, the kingdom of Dahomey, ruled from Abomey, grows through war against its neighbours. Much of what we know about this period comes from oral tradition.",
+    saba: "About 3,000 years ago, the kingdom of Saba, in the south of the Arabian Peninsula (today's Yemen), grows rich from the trade in incense and spices. Ethiopia, across the Red Sea, has very old ties with this region.",
+    muhumusa: "In the early 20th century, the Great Lakes region is divided between German and British colonisers. In Rwanda, King Musinga relies on the Germans, and many people turn to the cult of Nyabingi.",
   },
 };

@@ -191,7 +191,7 @@ export const QUESTIONS = [
   },
 ];
 
-// 45 héroïnes · profil = epoque / style / cadre / cause / portee
+// 51 héroïnes · profil = epoque / style / cadre / cause / portee
 // legende: true → récit transmis par la tradition orale, à présenter comme tel
 // citation: facultative, à n'ajouter que si elle est vérifiée
 export const HEROINES = [
@@ -343,6 +343,25 @@ export const HEROINES = [
   { id: "aicha_chenna", nom: "Aïcha Chenna", pays: "Maroc", epoqueTexte: "1941-2022", family: "GAR",
     profil: { epoque: "MODERNE", style: "TERRAIN", cadre: "SEULE", cause: "FEMMES", portee: "LOCAL" },
     resume: "Fondatrice de Solidarité Féminine, elle a consacré sa vie aux mères célibataires et à leurs enfants, en brisant un tabou au Maroc." },
+  // Ajouts de décembre 2026 (placées en fin de liste pour garder les anciens codes de sauvegarde valides)
+  { id: "yennenga", nom: "Yennenga", pays: "Burkina Faso", epoqueTexte: "Tradition (entre le XIe et le XVe siècle)", family: "RES", legende: true,
+    profil: { epoque: "ANCIEN", style: "TERRAIN", cadre: "SEULE", cause: "PEUPLE", portee: "LOCAL" },
+    resume: "Selon la tradition, cette princesse cavalière et guerrière est la mère du peuple mossi." },
+  { id: "nandi", nom: "Nandi", pays: "Afrique du Sud", epoqueTexte: "Vers 1760-1827", family: "GAR",
+    profil: { epoque: "ANCIEN", style: "TERRAIN", cadre: "SEULE", cause: "PEUPLE", portee: "LOCAL" },
+    resume: "Rejetée avec son enfant, elle a protégé et élevé Shaka, futur roi des Zoulous, puis est devenue reine mère." },
+  { id: "ranavalona", nom: "Ranavalona III", pays: "Madagascar", epoqueTexte: "1861-1917", family: "SOU",
+    profil: { epoque: "COLONIAL", style: "PAROLE", cadre: "SEULE", cause: "PAYS", portee: "MONDE" },
+    resume: "Dernière reine de Madagascar, destituée et exilée par la France en 1897." },
+  { id: "hangbe", nom: "Tassi Hangbè", pays: "Bénin", epoqueTexte: "Début du XVIIIe siècle", family: "SOU",
+    profil: { epoque: "ANCIEN", style: "TERRAIN", cadre: "SEULE", cause: "PAYS", portee: "LOCAL" },
+    resume: "Sœur jumelle du roi Akaba, elle a gouverné le Dahomey avant d'être effacée de la liste officielle des rois." },
+  { id: "saba", nom: "La reine de Saba (Makeda)", pays: "Éthiopie", epoqueTexte: "Légende (vers le Xe siècle av. J.-C.)", family: "SOU",
+    profil: { epoque: "ANCIEN", style: "PAROLE", cadre: "SEULE", cause: "SAVOIR", portee: "MONDE" },
+    resume: "Souveraine célèbre pour sa sagesse et sa richesse, connue par la Bible, le Coran et le Kebra Nagast éthiopien." },
+  { id: "muhumusa", nom: "Muhumusa", pays: "Rwanda et Ouganda", epoqueTexte: "Morte en 1945", family: "RES",
+    profil: { epoque: "COLONIAL", style: "PAROLE", cadre: "COLLECTIF", cause: "PAYS", portee: "LOCAL" },
+    resume: "Médium de Nyabingi, elle a soulevé ses partisans contre les colons allemands puis britanniques." },
 ];
 
 export const BADGES = {

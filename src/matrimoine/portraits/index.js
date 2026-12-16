@@ -45,6 +45,12 @@ import taytu from "./taytu.webp";
 import wangari from "./wangari.webp";
 import yaa from "./yaa.webp";
 import zohra_drif from "./zohra_drif.webp";
+import yennenga from "./yennenga.webp";
+import nandi from "./nandi.webp";
+import ranavalona from "./ranavalona.webp";
+import hangbe from "./hangbe.webp";
+import saba from "./saba.webp";
+import muhumusa from "./muhumusa.webp";
 
 export const PORTRAITS = {
   aicha_chenna,
@@ -92,4 +98,10 @@ export const PORTRAITS = {
   wangari,
   yaa,
   zohra_drif,
+  yennenga,
+  nandi,
+  ranavalona,
+  hangbe,
+  saba,
+  muhumusa,
 };

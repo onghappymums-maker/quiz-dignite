@@ -176,5 +176,18 @@ export const EN = {
       resume: "A diplomat who represented Ethiopia and the United Nations in many countries before becoming Ethiopia's first woman president." },
     aicha_chenna: { pays: "Morocco", epoqueTexte: "1941-2022",
       resume: "Founder of Solidarité Féminine, she devoted her life to single mothers and their children, breaking a taboo in Morocco." },
+
+    yennenga: { nom: "Yennenga", pays: "Burkina Faso", epoqueTexte: "Tradition (between the 11th and 15th centuries)",
+      resume: "According to tradition, this horse-riding warrior princess is the mother of the Mossi people." },
+    nandi: { nom: "Nandi", pays: "South Africa", epoqueTexte: "c. 1760-1827",
+      resume: "Rejected along with her child, she protected and raised Shaka, future king of the Zulu, then became queen mother." },
+    ranavalona: { nom: "Ranavalona III", pays: "Madagascar", epoqueTexte: "1861-1917",
+      resume: "The last queen of Madagascar, deposed and exiled by France in 1897." },
+    hangbe: { nom: "Tassi Hangbè", pays: "Benin", epoqueTexte: "Early 18th century",
+      resume: "Twin sister of King Akaba, she ruled Dahomey before being erased from the official list of kings." },
+    saba: { nom: "The Queen of Sheba (Makeda)", pays: "Ethiopia", epoqueTexte: "Legend (c. 10th century BC)",
+      resume: "A ruler famous for her wisdom and wealth, known from the Bible, the Quran and the Ethiopian Kebra Nagast." },
+    muhumusa: { nom: "Muhumusa", pays: "Rwanda and Uganda", epoqueTexte: "Died 1945",
+      resume: "A medium of Nyabingi, she led her followers against the German and then British colonisers." },
   },
 };

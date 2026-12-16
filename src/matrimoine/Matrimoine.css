@@ -141,6 +141,7 @@
 .mat-statut.is-etabli { background: #EAF2FB; color: #1F4E79; }
 .mat-statut.is-mixte { background: #FFF3E0; color: #8A4B00; }
 .mat-statut.is-oral { background: #F3E8FF; color: #5B2A86; }
+.mat-statut.is-legende { background: #FBEFD9; color: #7A4A0B; }
 .mat-story section:first-child p { font-style: italic; color: #4A3540; }
 .mat-story section:first-child h3 span { background: #2B1A20; }
 

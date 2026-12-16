@@ -3938,7 +3938,7 @@ function Hub({user,totalPts,lvl,badges,soundOn,lang,streak,onExplore,onGames,onD
   const t=(fr,en)=>lang==="en"?en:fr;
   const playItems=[
     {icon:"🕹️",label:t("Jeux éducatifs","Learning games"),sub:t("En t'amusant","Have fun learning"),color:"#4FB3F6",action:onGames},
-    {icon:"🔐",label:t("Escape Game","Escape Game"),sub:t("Résous les énigmes","Solve the puzzles"),color:"#9B6BEA",action:onEscape},
+    {icon:"👑",label:t("Matrimoine","Matrimoine"),sub:t("51 héroïnes africaines","51 African heroines"),color:"#D4920B",action:onMatrimoine},
   ];
   const meItems=[
     {icon:"⚖️",label:t("Droits des Femmes","Women's Rights"),sub:t("6 modules","6 modules"),color:"#E8003D",action:onDroits},
@@ -4010,15 +4010,6 @@ function Hub({user,totalPts,lvl,badges,soundOn,lang,streak,onExplore,onGames,onD
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gridAutoRows:"1fr",gap:10,flex:1,minHeight:"auto",maxHeight:300}}>
           {[...playItems,...meItems].map((it,i)=><Tile key={i} it={it}/>)}
         </div>
-        {/* Matrimoine */}
-        {onMatrimoine&&<button onClick={onMatrimoine} style={{width:"100%",background:"white",border:"1.5px solid rgba(209,10,51,.28)",borderRadius:18,padding:`${cv(8,1.4,13)} 14px`,display:"flex",alignItems:"center",gap:12,textAlign:"left",cursor:"pointer",boxShadow:"0 4px 14px rgba(209,10,51,.10)",flexShrink:0}}>
-          <div style={ico("#FFE3EC",compact?36:40,compact?19:20)} aria-hidden="true">👑</div>
-          <div style={{flex:1,minWidth:0}}>
-            <div className="T" style={{fontSize:16,fontWeight:900,color:P.dark}}>{t("Matrimoine","Matrimoine")}</div>
-            <div style={{fontSize:14,color:"#D10A33",fontWeight:800}}>{t("45 héroïnes africaines","45 African heroines")}</div>
-          </div>
-          <span style={goBtn("#FFE3EC","#D10A33")}>›</span>
-        </button>}
         {compact?(
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,flexShrink:0}}>
             <button onClick={onProfil} style={{background:"white",border:"1.5px solid rgba(155,93,229,.3)",borderRadius:18,padding:"9px 10px",display:"flex",alignItems:"center",gap:9,cursor:"pointer",textAlign:"left",minWidth:0,boxShadow:"0 4px 14px rgba(155,93,229,.12)"}}>
@@ -4061,7 +4052,7 @@ function Hub({user,totalPts,lvl,badges,soundOn,lang,streak,onExplore,onGames,onD
 }
 
 // ── GAMES HUB ──────────────────────────────────────────────────
-function GamesHub({soundOn,toggleSound,unlocked,lang,onGame,onBack}){
+function GamesHub({soundOn,toggleSound,unlocked,lang,onGame,onEscape,onBack}){
   const gameDef=lang==="en"?GAME_DEF_EN:GAME_DEF_FR;
   const Sec=({icon,label,color})=>(
     <div style={{display:"flex",alignItems:"center",gap:10,margin:"4px 2px 12px"}}>
@@ -4107,6 +4098,14 @@ function GamesHub({soundOn,toggleSound,unlocked,lang,onGame,onBack}){
         </div>
       </div>
       <div style={{padding:"0 14px"}}>
+        {onEscape&&<button onClick={onEscape} style={{width:"100%",background:"linear-gradient(135deg,#9B6BEA,#6E3FC7)",border:"none",borderRadius:24,padding:"20px 16px",display:"flex",alignItems:"center",gap:14,textAlign:"left",boxShadow:"0 10px 26px #6E3FC755",cursor:"pointer",marginBottom:22}}>
+          <div style={{width:72,height:72,borderRadius:20,background:"rgba(255,255,255,.22)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:38,flexShrink:0}}>🔐</div>
+          <div style={{flex:1,minWidth:0}}>
+            <div className="T" style={{fontWeight:900,fontSize:22,color:"white",lineHeight:1.15}}>Escape Game</div>
+            <div style={{fontSize:16,color:"rgba(255,255,255,.92)",marginTop:4,fontWeight:700,lineHeight:1.35}}>{lang==="en"?"Solve the puzzles to get out":"Résous les énigmes pour t'échapper"}</div>
+          </div>
+          <span style={{width:40,height:40,borderRadius:"50%",background:"white",color:"#6E3FC7",display:"flex",alignItems:"center",justifyContent:"center",fontSize:24,fontWeight:900,flexShrink:0}}>›</span>
+        </button>}
         <Sec icon="🎮" label={lang==="en"?"Main Games":"Jeux principaux"} color="#E8003D"/>
         <div style={{display:"flex",flexDirection:"column",gap:12,marginBottom:22}}>
           {gameDef.filter(g=>g.main).map(g=><Card key={g.id} g={g} main/>)}
@@ -4524,8 +4523,8 @@ export default function App(){
         {screen==="celebrate"&&<JeMeCelebre lang={lang} onBack={()=>{setScreen("hub");setNavActive("home");}}/>}
         {screen==="settings"&&<Settings lang={lang} setLang={setLang} soundOn={soundOn} setSoundOn={setSoundOn} audioOn={audioOn} setAudioOn={setAudioOn} darkMode={darkMode} setDarkMode={setDarkMode} user={user} setUser={setUser} onResetProgress={resetProgress} onBack={(dest)=>{if(dest==="about"||dest==="privacy"||dest==="sources"){setScreen(dest);}else{setScreen("hub");}}} onNav={goNav}/>}
         {screen==="matrimoine"&&<Suspense fallback={<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:56}} className="pulse">👑</div></div>}><Matrimoine lang={lang} onExit={()=>{setScreen("hub");setNavActive("home");window.scrollTo(0,0);}}/></Suspense>}
-        {screen==="escape"&&<EscapeGame lang={lang} onBack={()=>{setScreen("hub");setNavActive("home");}}/>}
-        {screen==="games_hub"&&<GamesHub soundOn={soundOn} toggleSound={toggleSound} unlocked={unlocked} lang={lang} onGame={startGame} onBack={()=>setScreen("hub")}/>}
+        {screen==="escape"&&<EscapeGame lang={lang} onBack={()=>{setScreen("games_hub");window.scrollTo(0,0);}}/>}
+        {screen==="games_hub"&&<GamesHub soundOn={soundOn} toggleSound={toggleSound} unlocked={unlocked} lang={lang} onGame={startGame} onEscape={()=>{setScreen("escape");window.scrollTo(0,0);}} onBack={()=>setScreen("hub")}/>}
 
         {screen==="game_level"&&gDef&&<LvlSelect gDef={gDef} onSelect={selectLevel} lang={lang} onBack={()=>setScreen("games_hub")} unlocked={unlocked[gameId]||1}/>}
 
