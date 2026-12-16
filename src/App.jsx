@@ -2026,7 +2026,7 @@ function WelcomeScreen({onStart,lang,setLang}){
         )}
       </div>
       <div>
-        <h1 style={{margin:0,lineHeight:0}}><img src="/logo-quiz-dignite.png" alt="Quiz Dignité" style={{display:"block",width:"clamp(110px,30vw,130px)",height:"auto",margin:"0 auto"}}/></h1>
+        <h1 className="T" style={{fontSize:cv("2.2rem",6.4,"3.4rem"),fontWeight:900,background:G,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",lineHeight:1.05,margin:0}}>Quiz Dignité</h1>
         <div style={{fontSize:cv("0.78rem",1.8,"0.98rem"),fontWeight:800,letterSpacing:"2px",textTransform:"uppercase",color:"#9B6B8A",marginTop:cv("4px",1,"10px")}}>{t("Le quiz qui change les règles ✨","The quiz that changes the rules ✨")}</div>
       </div>
       <div style={{width:"100%",background:"rgba(255,255,255,.88)",backdropFilter:"blur(12px)",borderRadius:22,padding:`${cv("12px",2,"22px")} 18px`,boxShadow:"0 8px 32px rgba(232,0,61,.10)",border:"1.5px solid rgba(255,255,255,.95)",textAlign:"left",boxSizing:"border-box"}}>
