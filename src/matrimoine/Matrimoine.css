@@ -273,9 +273,12 @@
 /* Fond géométrique africain discret (losanges en zigzag) */
 .mat-quiz.is-perso, .mat-result-head {
   background-color: #FFF6F3;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 10 L10 0 L20 10 L30 0 L40 10 L30 20 L20 10 L10 20 Z' fill='none' stroke='%23C65D3B' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("./frise-africaine.webp");
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: auto 30px;
   border-radius: 26px;
-  padding: 18px 16px;
+  padding: 18px 16px 48px;
 }
 .mat-result-head { margin: 0 16px 16px; }
 /* « Pourquoi elle te ressemble ? » : tiré de tes propres réponses */
@@ -301,5 +304,5 @@
 .mat-rule-num { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #E8457A, #7A1030); color: #fff; font-weight: 800; font-size: 1.05rem; }
 .mat-rule-ico { flex: 0 0 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; background: #FFE6D8; }
 .mat-rules li > span:last-child { border-left: 2px solid #FFD0C2; padding-left: 12px; }
-.mat-zigband { height: 34px; margin: 18px -12px -18px; background-color: #FFF6F3; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 10 L10 0 L20 10 L30 0 L40 10 L30 20 L20 10 L10 20 Z' fill='none' stroke='%23C65D3B' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E"); border-radius: 0 0 28px 28px; }
+.mat-zigband { height: 34px; margin: 18px -12px -18px; background-color: #FFF6F3; background-image: url("./frise-africaine.webp"); background-repeat: repeat-x; background-position: center; background-size: auto 34px; border-radius: 0 0 28px 28px; }
 .mat-btn.is-play { background: linear-gradient(90deg, #7A1030, #C2185B); box-shadow: 0 8px 20px rgba(122,16,48,.28); font-family: "Baloo 2", sans-serif; font-size: 1.2rem; }
