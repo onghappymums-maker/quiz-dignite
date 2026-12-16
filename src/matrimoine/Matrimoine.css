@@ -217,3 +217,10 @@
   html.mat-printing .mat-cert-preview img { border-radius: 0; }
   @page { margin: 12mm; }
 }
+
+/* Écran d'intro des mini-jeux (remplit l'espace sous le bouton) */
+.mat-intro { margin: 6px 16px 18px; padding: 22px 18px; border-radius: 24px; background: linear-gradient(160deg, #fff 0%, var(--mat-rose-clair) 100%); box-shadow: 0 6px 24px rgba(244,13,57,.08); text-align: center; }
+.mat-intro-hero { width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; font-size: 3rem; background: #fff; box-shadow: 0 8px 20px rgba(244,13,57,.18); }
+.mat-steps { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 10px; }
+.mat-steps li { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 16px; padding: 12px 14px; font-size: .92rem; line-height: 1.4; color: var(--mat-encre); }
+.mat-steps b { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mat-rouge); color: #fff; font-size: .85rem; }

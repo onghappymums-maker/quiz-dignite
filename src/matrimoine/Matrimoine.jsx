@@ -55,6 +55,7 @@ const UI = {
     inPassport: "✓ Dans ton passeport", toDiscover: "À découvrir", howTo: "Comment gagner une héroïne : l'obtenir au quiz de personnalité, la trouver au « Qui suis-je ? » ou réussir son mini-quiz (3/3).",
     guessTitle: "Qui suis-je ?", guessSub: "Devine l'héroïne en 3 indices maximum",
     guessIntro: "10 héroïnes mystère. Les indices arrivent un par un : plus tu trouves vite, plus tu gagnes de points.",
+    guessSteps: ["Un indice apparaît : lis-le bien.", "Choisis parmi 4 héroïnes.", "Moins tu as besoin d'indices, plus tu gagnes de points."],
     guessStart: "Jouer", guessRound: (n, t) => `Héroïne ${n} sur ${t}`, clue: "Indice",
     clueFamily: "Ma famille :", clueEra: "Mon époque :", clueCountry: "Mon pays :",
     guessWho: "Qui suis-je ?", guessRight: (p) => `Bravo ! +${p} point${p > 1 ? "s" : ""}`,
@@ -63,6 +64,7 @@ const UI = {
     guessBest: (b) => `Ton meilleur score : ${b}`, guessAgain: "Rejouer", seeFiche: "Voir sa fiche",
     retTitle: "Ce que je retiens", retSub: "10 questions sur plusieurs héroïnes",
     retIntro: "10 questions tirées des fiches. Après chaque réponse, une courte explication t'aide à retenir.",
+    retSteps: ["10 questions tirées au hasard parmi les fiches.", "Après chaque réponse, lis l'explication.", "Un score à la fin pour voir ce que tu retiens."],
     retStart: "Commencer", retRound: (n, t) => `Question ${n} sur ${t}`, retNext: "Question suivante", retEnd: "Voir mon score",
     retScore: (s, t) => `Tu as retenu ${s} réponse${s > 1 ? "s" : ""} sur ${t}.`,
     retMsg: (s, t) => (s === t ? "Parfait, tu as tout retenu !" : s >= t * 0.7 ? "Très bien ! Relis quelques fiches pour aller encore plus loin." : "Chaque fiche lue t'aidera à retenir davantage. Rejoue quand tu veux !"),
@@ -95,6 +97,7 @@ const UI = {
     inPassport: "✓ In your passport", toDiscover: "To discover", howTo: "How to earn a heroine: get her in the personality quiz, find her in \"Who am I?\" or ace her mini-quiz (3/3).",
     guessTitle: "Who am I?", guessSub: "Guess the heroine in 3 clues or fewer",
     guessIntro: "10 mystery heroines. Clues appear one by one: the faster you find her, the more points you score.",
+    guessSteps: ["A clue appears: read it carefully.", "Choose among 4 heroines.", "The fewer clues you need, the more points you earn."],
     guessStart: "Play", guessRound: (n, t) => `Heroine ${n} of ${t}`, clue: "Clue",
     clueFamily: "My family:", clueEra: "My era:", clueCountry: "My country:",
     guessWho: "Who am I?", guessRight: (p) => `Well done! +${p} point${p > 1 ? "s" : ""}`,
@@ -103,6 +106,7 @@ const UI = {
     guessBest: (b) => `Your best score: ${b}`, guessAgain: "Play again", seeFiche: "See her profile",
     retTitle: "What I remember", retSub: "10 questions about several heroines",
     retIntro: "10 questions taken from the profiles. After each answer, a short explanation helps you remember.",
+    retSteps: ["10 questions drawn at random from the profiles.", "After each answer, read the explanation.", "A final score shows what you remember."],
     retStart: "Start", retRound: (n, t) => `Question ${n} of ${t}`, retNext: "Next question", retEnd: "See my score",
     retScore: (s, t) => `You remembered ${s} answer${s > 1 ? "s" : ""} out of ${t}.`,
     retMsg: (s, t) => (s === t ? "Perfect, you remembered everything!" : s >= t * 0.7 ? "Well done! Read a few more profiles to go even further." : "Every profile you read will help you remember more. Play again whenever you like!"),
@@ -544,6 +548,20 @@ function HeroinePage({ h, f, fiche, ui, ux, teacher, isEn, lang, seen, onBack, o
   );
 }
 
+// Écran d'intro d'un mini-jeu : grand pictogramme + 3 étapes numérotées
+function GameIntro({ icon, steps }) {
+  return (
+    <div className="mat-intro">
+      <div className="mat-intro-hero" aria-hidden="true">{icon}</div>
+      <ol className="mat-steps">
+        {steps.map((t, i) => (
+          <li key={i}><b>{i + 1}</b><span>{t}</span></li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /* « Ce que je retiens » : 10 questions tirées au hasard parmi RETIENS, réponses mélangées */
 const RET_N = 10;
 // Vrai mélange au hasard (la bonne réponse peut tomber à n'importe quelle place)
@@ -572,6 +590,7 @@ function RetiensGame({ ui, lang, tH, onBack, onOpen }) {
       <>
         {back}
         <div className="mat-libhead"><h1>🧠 {ui.retTitle}</h1><p>{ui.retIntro}</p></div>
+        <GameIntro icon="🧠" steps={ui.retSteps} />
         <button className="mat-btn" onClick={() => setStep(0)}>{ui.retStart}</button>
       </>
     );
@@ -827,6 +846,7 @@ function GuessGame({ ui, tH, tF, onBack, onFound, onOpen }) {
       <>
         <button className="mat-back" onClick={onBack}>{ui.back}</button>
         <div className="mat-libhead"><h1>🔍 {ui.guessTitle}</h1><p>{ui.guessIntro}</p></div>
+        <GameIntro icon="🔍" steps={ui.guessSteps} />
         {best > 0 && <p className="mat-small mat-pad">{ui.guessBest(best)} / {max}</p>}
         <button className="mat-btn" onClick={start}>{ui.guessStart}</button>
       </>
