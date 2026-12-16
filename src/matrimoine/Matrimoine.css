@@ -24,7 +24,7 @@
 .mat-card { background: #fff; border-radius: 22px; margin: 0 16px 14px; padding: 20px; box-shadow: 0 6px 24px rgba(244,13,57,.08); }
 .mat-card p { line-height: 1.55; margin: 0 0 10px; }
 .mat-card p:last-child { margin-bottom: 0; }
-.mat-card h3 { margin: 0 0 10px; font-size: 1.02rem; }
+.mat-card h3 { margin: 0 0 10px; font-size: 1.2rem; font-family: "Baloo 2", sans-serif; font-weight: 800; }
 
 .mat-tile { display: flex; gap: 14px; align-items: center; cursor: pointer; border: 0; width: calc(100% - 32px); text-align: left; font: inherit; color: inherit; }
 .mat-tile:active { transform: scale(.98); }
@@ -44,10 +44,10 @@
 .mat-progress span { display: block; height: 100%; background: var(--mat-marque); transition: width .3s; }
 .mat-part { display: inline-block; background: var(--mat-rose-clair); color: #B0123A; font-weight: 800; font-size: .7rem; padding: 4px 10px; border-radius: 99px; letter-spacing: .04em; }
 .mat-small { font-size: .82rem; color: var(--mat-gris); margin: 8px 0; }
-.mat-quiz h2 { font-size: 1.45rem; line-height: 1.22; margin: 12px 0 18px; }
+.mat-quiz h2 { font-size: 1.45rem; line-height: 1.25; margin: 12px 0 18px; font-family: "Baloo 2", sans-serif; font-weight: 800; }
 
 .mat-options { display: flex; flex-direction: column; gap: 10px; }
-.mat-option { text-align: left; padding: 15px 16px; border: 2px solid var(--mat-bord); border-radius: 16px; background: #fff; font: inherit; font-size: 1rem; color: inherit; cursor: pointer; display: flex; gap: 12px; align-items: center; transition: border-color .15s, background .15s; }
+.mat-option { text-align: left; padding: 18px 16px; border: 2px solid var(--mat-bord); border-radius: 16px; background: #fff; font: inherit; font-size: 1.2rem; color: inherit; cursor: pointer; display: flex; gap: 12px; align-items: center; transition: border-color .15s, background .15s; }
 .mat-option b { flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--mat-rose-clair); color: var(--mat-rouge); font-size: .8rem; }
 .mat-option:hover:not(:disabled), .mat-option.is-selected { border-color: var(--mat-rouge); background: #FFF0F4; }
 .mat-option:disabled { cursor: default; }
@@ -73,7 +73,7 @@
 .mat-know { background: linear-gradient(135deg, #FFF0F4, #FFE3EC); }
 .mat-quote p { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 1.05rem; }
 
-.mat-mini .mat-miniq { font-weight: 700; font-size: 1.02rem; }
+.mat-mini .mat-miniq { font-weight: 800; font-size: 1.45rem; line-height: 1.25; margin: 10px 0 18px; font-family: "Baloo 2", sans-serif; }
 .mat-verdict { font-weight: 700; margin: 12px 0 4px; }
 .mat-verdict.is-right { color: #1E7A53; }
 .mat-verdict.is-wrong { color: #B02525; }
@@ -228,8 +228,6 @@
 /* Écrans de question : remplir la hauteur, texte plus grand, Akissi en bas */
 .mat-stage { flex: 1; display: flex; flex-direction: column; }
 .mat-stage .mat-options { flex: 1; justify-content: center; }
-.mat-stage .mat-option { font-size: 1.12rem; padding: 18px 16px; }
-.mat-stage p { font-size: 1.12rem; }
 .mat-foot { margin: auto 16px 10px; padding-top: 18px; display: flex; align-items: center; gap: 12px; }
 .mat-foot img { width: 96px; height: auto; flex: 0 0 auto; }
 .mat-foot p { margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1rem; color: var(--mat-gris); line-height: 1.3; }
