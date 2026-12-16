@@ -99,11 +99,14 @@
     }
     </script>
 
-
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBQXRQ68K3"></script>
     <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WBQXRQ68K3');
     </script>
-    <script defer src="/_vercel/insights/script.js"></script>
 
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
