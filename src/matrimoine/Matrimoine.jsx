@@ -13,6 +13,10 @@ import {
   UI_EXTRA, TEACHER_KEY, ERA_ORDER, eraOf, Timeline, SourcesCard, SaveCode,
   drawShareCard, shareCanvas, CertificatePage, TeacherBox,
 } from "./MatrimoineExtras";
+import bannerSrc from "./banniere-matrimoine.webp";
+import introNzinga from "./intro/nzinga.webp";
+import introTaytu from "./intro/taytu.webp";
+import introKahina from "./intro/kahina.webp";
 import "./Matrimoine.css";
 
 const STORAGE_KEY = "matrimoine_decouvertes";
@@ -38,7 +42,7 @@ const UI = {
     passSub: (n, s) => (n >= s ? "Bravo, tu es Gardienne du matrimoine africain !" : `Découvre ${s - n} héroïnes de plus pour devenir Gardienne du matrimoine africain.`),
     badge: "Badge", back: "← Retour", question: "Question", of: "sur",
     part1: "PARTIE 1 · TA FAMILLE", part2: "PARTIE 2 · TON HÉROÏNE",
-    previous: "← Question précédente", youAreLike: "Tu ressembles à…",
+    previous: "← Question précédente", youAreLike: "Tu ressembles à…", whyTitle: "Pourquoi elle te ressemble ?",
     legend: "Son histoire nous vient de la tradition orale : une partie relève de la légende.",
     disclaimer: "Ce résultat montre les valeurs que tu partages avec elle. Ce n'est pas un test de personnalité.",
     share: "Partager mon résultat", copied: "Texte copié, colle-le sur WhatsApp, Instagram ou TikTok !",
@@ -83,7 +87,7 @@ const UI = {
     passSub: (n, s) => (n >= s ? "Well done, you are a Guardian of African Women's Heritage!" : `Discover ${s - n} more heroines to become a Guardian of African Women's Heritage.`),
     badge: "Badge", back: "← Back", question: "Question", of: "of",
     part1: "PART 1 · YOUR FAMILY", part2: "PART 2 · YOUR HEROINE",
-    previous: EN.ui.previous, youAreLike: EN.ui.youAreLike, legend: EN.ui.legend, disclaimer: EN.ui.disclaimer,
+    previous: EN.ui.previous, youAreLike: EN.ui.youAreLike, whyTitle: "Why she is like you", legend: EN.ui.legend, disclaimer: EN.ui.disclaimer,
     share: EN.ui.share, copied: "Text copied, paste it on WhatsApp, Instagram or TikTok!",
     retry: EN.ui.retry, readStory: "Read her story",
     all: "All", discovered: "discovered",
@@ -282,11 +286,7 @@ export default function Matrimoine({ lang = "fr", onExit }) {
     screen = (
       <>
         {onExit && <button className="mat-back" onClick={onExit}>{ui.back}</button>}
-        <div className="mat-hero">
-          <p className="mat-kicker">{isEn ? "Matrimoine · African Women's Heritage" : "Matrimoine"}</p>
-          <h1>{ui.tagline}</h1>
-          <p>{ui.heroText}</p>
-        </div>
+        <img className="mat-banner" src={bannerSrc} alt={isEn ? "Matrimoine — They wrote our history" : "Matrimoine — Elles ont écrit notre histoire"} width={1200} height={600} />
         <p className="mat-motto">{ui.motto}</p>
         <button className="mat-card mat-tile" onClick={startQuiz}>
           <div className="mat-ico">✨</div>
@@ -326,7 +326,8 @@ export default function Matrimoine({ lang = "fr", onExit }) {
     screen = (
       <>
         <button className="mat-back" onClick={() => setView("home")}>{ui.back}</button>
-        <div className="mat-quiz">
+        {index === 0 && <MysteryHero />}
+        <div className="mat-quiz is-perso">
           <div className="mat-progress" role="progressbar" aria-valuemin={1} aria-valuemax={QUESTIONS.length} aria-valuenow={index + 1}><span style={{ width: `${((index + 1) / QUESTIONS.length) * 100}%` }} /></div>
           <span className="mat-part">{q.partie === 1 ? ui.part1 : ui.part2}</span>
           <p className="mat-small">{ui.question} {index + 1} {ui.of} {QUESTIONS.length}</p>
@@ -349,8 +350,8 @@ export default function Matrimoine({ lang = "fr", onExit }) {
     const h = tH(result.heroine);
     screen = (
       <>
-        <div className="mat-head">
-          <p className="mat-small">{ui.youAreLike}</p>
+        <div className="mat-head mat-result-head">
+          <p className="mat-pill-tag">{ui.youAreLike}</p>
           <Avatar h={h} />
           <span className="mat-famchip" style={{ background: FAM_COLOR[h.family] }}>{FAM_ICON[h.family]} {f.nom}</span>
           <h1>{h.nom}</h1>
@@ -359,6 +360,17 @@ export default function Matrimoine({ lang = "fr", onExit }) {
         {justUnlocked && (
           <div className="mat-badge"><div className="mat-medal">🏅</div><div><b>{ui.badgeNew}</b><span>{ui.badgeName}</span></div></div>
         )}
+        <div className="mat-card mat-why">
+          <h3>{ui.whyTitle}</h3>
+          <ul>
+            {QUESTIONS.map((q, qi) => ({ q, qi }))
+              .filter(({ q, qi }) => q.partie === 1 && q.options[answers[qi]]?.family === result.family.id)
+              .slice(0, 3)
+              .map(({ q, qi }) => (
+                <li key={q.id}><span aria-hidden="true">✓</span>{tO(q, answers[qi])}</li>
+              ))}
+          </ul>
+        </div>
         <div className="mat-card">
           <p>{h.resume}</p>
           {h.legende && <div className="mat-note">{ui.legend}</div>}
@@ -551,6 +563,58 @@ function HeroinePage({ h, f, fiche, ui, ux, teacher, isEn, lang, seen, onBack, o
 }
 
 // Pied de page des écrans de question : Akissi + petit conseil, pour occuper le bas de l'écran
+// Illustration du quiz de personnalité : 4 héroïnes de générations différentes, chacune surmontée d'un « ? »
+const MYSTERY_IDS = ["yennenga", "nandi", "ranavalona", "hangbe"];
+function MysteryHero() {
+  return (
+    <div className="mat-mystery" aria-hidden="true">
+      {MYSTERY_IDS.map((id, i) => (
+        <figure key={id} className={`mat-mfig is-${i}`}>
+          <span className="mat-bubble">?</span>
+          <img src={PORTRAITS[id]} alt="" loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+// Accueil de « Qui suis-je ? » : quatre héroïnes historiques, bulles « ? » et trois règles illustrées
+const GUESS_INTRO = [
+  { id: "nzinga", src: introNzinga },
+  { id: "taytu", src: introTaytu },
+  { id: "yaa", src: PORTRAITS.yaa },
+  { id: "kahina", src: introKahina },
+];
+const RULE_ICONS = ["📖", "👥", "🏅"];
+function GuessIntro({ ui, tH }) {
+  return (
+    <div className="mat-gintro">
+      <div className="mat-mystery is-guess" aria-hidden="true">
+        {GUESS_INTRO.map((p, i) => {
+          const h = HEROINES.find((x) => x.id === p.id);
+          return (
+            <figure key={p.id} className={`mat-mfig is-${i}`}>
+              <span className="mat-bubble">?</span>
+              <img src={p.src} alt="" loading="lazy" />
+              <figcaption>{h ? tH(h).nom : ""}</figcaption>
+            </figure>
+          );
+        })}
+      </div>
+      <ol className="mat-rules">
+        {ui.guessSteps.map((t, i) => (
+          <li key={i}>
+            <span className="mat-rule-num">{i + 1}</span>
+            <span className="mat-rule-ico" aria-hidden="true">{RULE_ICONS[i]}</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mat-zigband" aria-hidden="true" />
+    </div>
+  );
+}
+
 function StageFoot({ src, ui }) {
   return (
     <div className="mat-foot">
@@ -867,9 +931,9 @@ function GuessGame({ ui, tH, tF, onBack, onFound, onOpen }) {
       <>
         <button className="mat-back" onClick={onBack}>{ui.back}</button>
         <div className="mat-libhead"><h1>🔍 {ui.guessTitle}</h1><p>{ui.guessIntro}</p></div>
-        <GameIntro icon="🔍" steps={ui.guessSteps} />
+        <GuessIntro ui={ui} tH={tH} />
         {best > 0 && <p className="mat-small mat-pad">{ui.guessBest(best)} / {max}</p>}
-        <button className="mat-btn" onClick={start}>{ui.guessStart}</button>
+        <button className="mat-btn is-play" onClick={start}>{ui.guessStart} →</button>
       </>
     );
   }

@@ -247,3 +247,59 @@
 .mat-result .mat-note { font-size: 1.1rem; }
 .mat-result .mat-foot { margin-top: auto; }
 .mat-foot p { font-size: 1.15rem; }
+
+/* Bannière d'en-tête Matrimoine : image entière, sans recadrage, coins arrondis */
+.mat-banner { display: block; width: calc(100% - 32px); max-width: 408px; height: auto; margin: 4px auto 18px; border-radius: 22px; box-shadow: 0 8px 24px rgba(244,13,57,.18); }
+@media (min-width: 600px) { .mat-banner { max-width: 440px; border-radius: 26px; } }
+
+/* Quiz de personnalité « À quelle héroïne ressembles-tu ? » : identité bordeaux, corail, terracotta */
+.mat-mystery { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin: 14px 16px 22px; padding: 26px 12px 18px; border-radius: 28px; background: linear-gradient(180deg, #FFFFFF 0%, #FFE3EC 100%); box-shadow: 0 8px 24px rgba(122,16,48,.10); }
+.mat-mfig { position: relative; margin: 0; width: 22%; max-width: 84px; }
+.mat-mfig img { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(122,16,48,.18); }
+.mat-mfig.is-1, .mat-mfig.is-3 { transform: translateY(12px); }
+.mat-bubble { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50% 50% 50% 6px; display: grid; place-items: center; background: #7A1030; color: #fff; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.15rem; box-shadow: 0 3px 8px rgba(122,16,48,.25); }
+.mat-mfig.is-1 .mat-bubble { background: #FF7A59; }
+.mat-mfig.is-2 .mat-bubble { background: #C65D3B; }
+.mat-mfig.is-3 .mat-bubble { background: #E8457A; }
+.mat-quiz.is-perso h2 { color: #6B0F2A; font-size: 1.55rem; }
+.mat-quiz.is-perso .mat-part { background: #FFE0D6; color: #A8381F; }
+.mat-quiz.is-perso .mat-progress span { background: linear-gradient(90deg, #FF7A59, #C65D3B); }
+.mat-quiz.is-perso .mat-option b { background: linear-gradient(135deg, #FF7A59, #C65D3B); }
+.mat-quiz.is-perso .mat-option:hover:not(:disabled), .mat-quiz.is-perso .mat-option.is-selected { border-color: #FF7A59; background: #FFF4EF; }
+.mat-result-head h1 { color: #6B0F2A; font-size: 2.2rem; }
+.mat-result-head .mat-avatar { box-shadow: 0 10px 26px rgba(122,16,48,.22); }
+.mat-pill-tag { display: inline-block; margin: 0 0 10px; padding: 8px 18px; border-radius: 99px; background: linear-gradient(90deg, #FF7A59, #E0452B); color: #fff; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.1rem; box-shadow: 0 6px 16px rgba(224,69,43,.25); }
+
+/* Fond géométrique africain discret (losanges en zigzag) */
+.mat-quiz.is-perso, .mat-result-head {
+  background-color: #FFF6F3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 10 L10 0 L20 10 L30 0 L40 10 L30 20 L20 10 L10 20 Z' fill='none' stroke='%23C65D3B' stroke-opacity='.13' stroke-width='2'/%3E%3C/svg%3E");
+  border-radius: 26px;
+  padding: 18px 16px;
+}
+.mat-result-head { margin: 0 16px 16px; }
+/* « Pourquoi elle te ressemble ? » : tiré de tes propres réponses */
+.mat-why { background: #fff; }
+.mat-why h3 { color: #6B0F2A; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.25rem; }
+.mat-why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mat-why li { display: flex; gap: 10px; align-items: flex-start; background: #FFF6F3; border-radius: 16px; padding: 12px 14px; font-size: 1.05rem; line-height: 1.4; }
+.mat-why li span { flex: 0 0 auto; color: #C65D3B; font-weight: 900; }
+
+/* Accueil « Qui suis-je ? » : identité bordeaux, corail, framboise, terracotta */
+.mat-gintro { margin: 0 0 6px; background: #FFF6F3; border-radius: 28px; padding: 22px 12px 18px; }
+.mat-gintro .mat-mystery.is-guess { margin: 10px 0 18px; padding: 30px 6px 14px; background: #fff; box-shadow: 0 8px 22px rgba(122,16,48,.10); }
+.mat-gintro .mat-mfig { width: 23%; max-width: 92px; }
+.mat-gintro .mat-mfig img { border-radius: 50%; }
+.mat-gintro .mat-mfig figcaption { margin-top: 8px; padding: 5px 2px; border-radius: 12px; background: #FFE6D8; text-align: center; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: .92rem; line-height: 1.1; color: #6B0F2A; }
+.mat-gintro .mat-mfig.is-1, .mat-gintro .mat-mfig.is-3 { transform: translateY(0); }
+.mat-gintro .mat-mfig.is-0 .mat-bubble { background: #FF7A59; }
+.mat-gintro .mat-mfig.is-1 .mat-bubble { background: #7A1030; }
+.mat-gintro .mat-mfig.is-2 .mat-bubble { background: #C65D3B; }
+.mat-gintro .mat-mfig.is-3 .mat-bubble { background: #E8457A; }
+.mat-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.mat-rules li { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 22px; padding: 14px 14px; box-shadow: 0 4px 14px rgba(122,16,48,.07); font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1.1rem; line-height: 1.25; color: #6B0F2A; }
+.mat-rule-num { flex: 0 0 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #E8457A, #7A1030); color: #fff; font-weight: 800; font-size: 1.05rem; }
+.mat-rule-ico { flex: 0 0 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; background: #FFE6D8; }
+.mat-rules li > span:last-child { border-left: 2px solid #FFD0C2; padding-left: 12px; }
+.mat-zigband { height: 34px; margin: 18px -12px -18px; background-color: #FFF6F3; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 10 L10 0 L20 10 L30 0 L40 10 L30 20 L20 10 L10 20 Z' fill='none' stroke='%23C65D3B' stroke-opacity='.35' stroke-width='3'/%3E%3C/svg%3E"); border-radius: 0 0 28px 28px; }
+.mat-btn.is-play { background: linear-gradient(90deg, #7A1030, #C2185B); box-shadow: 0 8px 20px rgba(122,16,48,.28); font-family: "Baloo 2", sans-serif; font-size: 1.2rem; }
