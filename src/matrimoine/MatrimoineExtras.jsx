@@ -268,7 +268,7 @@ function wrap(ctx, text, maxW) {
   return lines;
 }
 
-const SERIF = '"Fraunces", Georgia, serif';
+const SERIF = '"Baloo 2", "Nunito", sans-serif';
 const SANS = '"Nunito", system-ui, sans-serif';
 
 async function fontsReady() {

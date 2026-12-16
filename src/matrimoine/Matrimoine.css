@@ -1,16 +1,16 @@
 /* Section Matrimoine · Quiz Dignité
    Polices conseillées (à ajouter dans index.html si elles n'y sont pas) :
-   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"> */
+   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"> */
 
 .mat-app {
   --mat-rouge: #D10A33; --mat-marque: #F40D39; --mat-rose: #FF5C8A; --mat-rose-clair: #FFE3EC; --mat-rose-pale: #FFF5F8;
   --mat-encre: #2B1A20; --mat-gris: #7A5B66; --mat-bord: #F7C6D5;
-  max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 12px 0 32px;
+  max-width: 440px; margin: 0 auto; min-height: 100vh; padding: 12px 0 32px; display: flex; flex-direction: column;
   background: var(--mat-rose-pale); color: var(--mat-encre);
   font-family: "Nunito", system-ui, sans-serif;
 }
 .mat-app * { box-sizing: border-box; }
-.mat-app h1, .mat-app h2 { font-family: "Fraunces", Georgia, serif; }
+.mat-app h1, .mat-app h2 { font-family: "Baloo 2", "Nunito", sans-serif; }
 
 .mat-back { border: 0; background: none; font: inherit; font-weight: 700; color: var(--mat-rouge); cursor: pointer; padding: 0 18px; margin: 4px 0 10px; }
 
@@ -19,7 +19,7 @@
 .mat-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 800; margin: 0; }
 .mat-hero h1 { font-size: 2.1rem; line-height: 1.08; margin: 8px 0 10px; }
 .mat-hero p { margin: 0; max-width: 300px; line-height: 1.45; }
-.mat-motto { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.02rem; margin: 0 22px 18px; color: #8E2A5C; line-height: 1.4; }
+.mat-motto { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 1.02rem; margin: 0 22px 18px; color: #8E2A5C; line-height: 1.4; }
 
 .mat-card { background: #fff; border-radius: 22px; margin: 0 16px 14px; padding: 20px; box-shadow: 0 6px 24px rgba(244,13,57,.08); }
 .mat-card p { line-height: 1.55; margin: 0 0 10px; }
@@ -58,20 +58,20 @@
 .mat-head { text-align: center; padding: 6px 22px 6px; }
 .mat-head h1 { font-size: 1.9rem; margin: 10px 0 4px; line-height: 1.1; }
 .mat-meta { color: #B0123A; font-weight: 700; margin: 0 0 14px; }
-.mat-avatar { width: 116px; height: 116px; border-radius: 50%; margin: 10px auto 14px; display: grid; place-items: center; overflow: hidden; color: #fff; font-family: "Fraunces", Georgia, serif; font-size: 2.4rem; font-weight: 800; box-shadow: 0 10px 30px rgba(194,24,91,.3); border: 5px solid #fff; }
+.mat-avatar { width: 116px; height: 116px; border-radius: 50%; margin: 10px auto 14px; display: grid; place-items: center; overflow: hidden; color: #fff; font-family: "Baloo 2", "Nunito", sans-serif; font-size: 2.4rem; font-weight: 800; box-shadow: 0 10px 30px rgba(194,24,91,.3); border: 5px solid #fff; }
 .mat-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .mat-avatar.is-small { width: 64px; height: 64px; font-size: 1.3rem; margin: 0 auto 10px; border-width: 3px; box-shadow: none; }
 .mat-famchip { display: inline-block; color: #fff; font-weight: 800; font-size: .75rem; padding: 5px 12px; border-radius: 99px; letter-spacing: .05em; text-transform: uppercase; }
 
 .mat-note { font-size: .82rem; color: var(--mat-gris); background: var(--mat-rose-pale); border-radius: 12px; padding: 10px 12px; margin-top: 10px; line-height: 1.45; }
-.mat-fam strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; margin-bottom: 6px; }
+.mat-fam strong { display: block; font-family: "Baloo 2", "Nunito", sans-serif; font-size: 1.1rem; margin-bottom: 6px; }
 .mat-lead { font-weight: 600; }
 
 .mat-story section + section { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--mat-bord); }
-.mat-story h3 { display: flex; align-items: center; gap: 10px; font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; margin-bottom: 6px; }
+.mat-story h3 { display: flex; align-items: center; gap: 10px; font-family: "Baloo 2", "Nunito", sans-serif; font-size: 1.05rem; margin-bottom: 6px; }
 .mat-story h3 span { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--mat-rouge); color: #fff; font-family: "Nunito", sans-serif; font-size: .78rem; }
 .mat-know { background: linear-gradient(135deg, #FFF0F4, #FFE3EC); }
-.mat-quote p { font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 1.05rem; }
+.mat-quote p { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 1.05rem; }
 
 .mat-mini .mat-miniq { font-weight: 700; font-size: 1.02rem; }
 .mat-verdict { font-weight: 700; margin: 12px 0 4px; }
@@ -142,7 +142,7 @@
 .mat-statut.is-mixte { background: #FFF3E0; color: #8A4B00; }
 .mat-statut.is-oral { background: #F3E8FF; color: #5B2A86; }
 .mat-statut.is-legende { background: #FBEFD9; color: #7A4A0B; }
-.mat-story section:first-child p { font-style: italic; color: #4A3540; }
+.mat-story section:first-child p { color: #4A3540; }
 .mat-story section:first-child h3 span { background: #2B1A20; }
 
 /* Bibliothèque : recherche, filtres, vue frise */
@@ -161,7 +161,7 @@
 .mat-link.is-small { margin: 0; font-size: .84rem; text-decoration: underline; }
 
 .mat-time { list-style: none; margin: 0 16px 14px; padding: 0 0 0 18px; border-left: 3px solid var(--mat-bord); }
-.mat-time-era { font-family: "Fraunces", Georgia, serif; font-weight: 800; color: var(--mat-rouge); font-size: 1.05rem; margin: 18px 0 8px -30px; padding-left: 30px; position: relative; }
+.mat-time-era { font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; color: var(--mat-rouge); font-size: 1.05rem; margin: 18px 0 8px -30px; padding-left: 30px; position: relative; }
 .mat-time-era::before { content: ""; position: absolute; left: 4px; top: 50%; width: 15px; height: 15px; border-radius: 50%; background: var(--mat-rouge); transform: translateY(-50%); box-shadow: 0 0 0 4px var(--mat-rose-pale); }
 .mat-time-era:first-child { margin-top: 4px; }
 .mat-time li + li { margin-top: 8px; }
@@ -224,3 +224,12 @@
 .mat-steps { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 10px; }
 .mat-steps li { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 16px; padding: 12px 14px; font-size: .92rem; line-height: 1.4; color: var(--mat-encre); }
 .mat-steps b { flex: 0 0 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mat-rouge); color: #fff; font-size: .85rem; }
+
+/* Écrans de question : remplir la hauteur, texte plus grand, Akissi en bas */
+.mat-stage { flex: 1; display: flex; flex-direction: column; }
+.mat-stage .mat-options { flex: 1; justify-content: center; }
+.mat-stage .mat-option { font-size: 1.12rem; padding: 18px 16px; }
+.mat-stage p { font-size: 1.12rem; }
+.mat-foot { margin: auto 16px 10px; padding-top: 18px; display: flex; align-items: center; gap: 12px; }
+.mat-foot img { width: 96px; height: auto; flex: 0 0 auto; }
+.mat-foot p { margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 1rem; color: var(--mat-gris); line-height: 1.3; }

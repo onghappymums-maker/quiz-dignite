@@ -64,6 +64,7 @@ const UI = {
     guessBest: (b) => `Ton meilleur score : ${b}`, guessAgain: "Rejouer", seeFiche: "Voir sa fiche",
     retTitle: "Ce que je retiens", retSub: "10 questions sur plusieurs héroïnes",
     retIntro: "10 questions tirées des fiches. Après chaque réponse, une courte explication t'aide à retenir.",
+    footTip: "Prends ton temps et lis bien chaque choix.",
     retSteps: ["10 questions tirées au hasard parmi les fiches.", "Après chaque réponse, lis l'explication.", "Un score à la fin pour voir ce que tu retiens."],
     retStart: "Commencer", retRound: (n, t) => `Question ${n} sur ${t}`, retNext: "Question suivante", retEnd: "Voir mon score",
     retScore: (s, t) => `Tu as retenu ${s} réponse${s > 1 ? "s" : ""} sur ${t}.`,
@@ -106,6 +107,7 @@ const UI = {
     guessBest: (b) => `Your best score: ${b}`, guessAgain: "Play again", seeFiche: "See her profile",
     retTitle: "What I remember", retSub: "10 questions about several heroines",
     retIntro: "10 questions taken from the profiles. After each answer, a short explanation helps you remember.",
+    footTip: "Take your time and read each option.",
     retSteps: ["10 questions drawn at random from the profiles.", "After each answer, read the explanation.", "A final score shows what you remember."],
     retStart: "Start", retRound: (n, t) => `Question ${n} of ${t}`, retNext: "Next question", retEnd: "See my score",
     retScore: (s, t) => `You remembered ${s} answer${s > 1 ? "s" : ""} out of ${t}.`,
@@ -191,7 +193,7 @@ export default function Matrimoine({ lang = "fr", onExit }) {
     if (document.getElementById("mat-fonts")) return;
     const l = document.createElement("link");
     l.id = "mat-fonts"; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap";
     document.head.appendChild(l);
   }, []);
 
@@ -548,6 +550,16 @@ function HeroinePage({ h, f, fiche, ui, ux, teacher, isEn, lang, seen, onBack, o
   );
 }
 
+// Pied de page des écrans de question : Akissi + petit conseil, pour occuper le bas de l'écran
+function StageFoot({ src, ui }) {
+  return (
+    <div className="mat-foot">
+      <img src={src} alt="" />
+      <p>{ui.footTip}</p>
+    </div>
+  );
+}
+
 // Écran d'intro d'un mini-jeu : grand pictogramme + 3 étapes numérotées
 function GameIntro({ icon, steps }) {
   return (
@@ -624,7 +636,7 @@ function RetiensGame({ ui, lang, tH, onBack, onOpen }) {
   return (
     <>
       {back}
-      <div className="mat-card mat-mini">
+      <div className="mat-card mat-mini mat-stage">
         <h3>🧠 {ui.retRound(step + 1, qs.length)}</h3>
         <p className="mat-miniq">{q.q}</p>
         <div className="mat-options">
@@ -652,6 +664,7 @@ function RetiensGame({ ui, lang, tH, onBack, onOpen }) {
           </>
         )}
       </div>
+      <StageFoot src="/akissi-reflexion.png" ui={ui} />
     </>
   );
 }
@@ -706,7 +719,7 @@ function MiniQuiz({ id, quiz, ui, onPerfect }) {
   }
 
   return (
-    <div className="mat-card mat-mini">
+    <div className="mat-card mat-mini mat-stage">
       <h3>🧠 {ui.miniQuiz} · {step + 1}/{quiz.length}</h3>
       <p className="mat-miniq">{q.q}</p>
       <div className="mat-options">
@@ -731,6 +744,7 @@ function MiniQuiz({ id, quiz, ui, onPerfect }) {
           </button>
         </>
       )}
+      <StageFoot src="/akissi-reflexion.png" ui={ui} />
     </div>
   );
 }
@@ -936,6 +950,7 @@ function GuessGame({ ui, tH, tF, onBack, onFound, onOpen }) {
           <button className="mat-btn is-inline" onClick={next}>{r === rounds.length - 1 ? ui.guessEnd : ui.guessNext}</button>
         </div>
       )}
+      <StageFoot src="/akissi-encouragement.png" ui={ui} />
     </>
   );
 }
