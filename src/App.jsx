@@ -31,14 +31,10 @@ const ga = (event, params = {}) => { try { window.gtag?.("event", event, params)
 // ── SAUVEGARDE DE LA PROGRESSION ─────────────────────────────────
 // 1) Protection : on demande au navigateur de ne pas effacer les données automatiquement.
 // 2) Sauvegarde locale : fichier ou code à garder, rien ne quitte le téléphone.
-// 3) Sauvegarde en ligne (facultative) : un code court ; seule la progression est envoyée
-//    (jamais le prénom, jamais le journal « Je me célèbre »).
 // Accessibilité : rend un élément cliquable utilisable au clavier (Entrée / Espace)
 const kb=fn=>e=>{if(fn&&(e.key==="Enter"||e.key===" ")){e.preventDefault();fn();}};
 const BK_KEYS=["qd-user","qd-data","hm_quiz_levels","hm_streak","hm_streak_date","hm_defi_last_done","hm_defi_streak","hm_escape_progress","hm_lang","hm_dark"];
 const BK_JOURNAL="hm_celebrate_journal";
-const BK_CLOUD="hm_cloud_code";
-const BK_CLOUD_AT="hm_cloud_last";
 const BK_ALPHA="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 const BK_CODE_RE=/^QD-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}$/;
 const bkPersist=async()=>{try{if(navigator.storage&&navigator.storage.persist){const ok=await navigator.storage.persisted();if(!ok)await navigator.storage.persist();}}catch(e){}};
@@ -59,11 +55,6 @@ const bkCheck=o=>{if(!o||o.app!=="quizdignite"||typeof o.d!=="object")throw new 
 const bkApply=o=>{let n=0;for(const[k,v]of Object.entries(o.d||{})){if((BK_KEYS.includes(k)||k===BK_JOURNAL)&&typeof v==="string"){try{localStorage.setItem(k,v);n++;}catch(e){}}}return n;};
 const bkNewCode=()=>{const r=new Uint32Array(12);(window.crypto||{}).getRandomValues?window.crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.floor(Math.random()*1e9));const c=[...r].map(x=>BK_ALPHA[x%BK_ALPHA.length]).join("");return`QD-${c.slice(0,4)}-${c.slice(4,8)}-${c.slice(8,12)}`;};
 const bkNormCode=c=>String(c||"").toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/^QD/,"").slice(0,12).replace(/^(.{4})(.{4})(.{4})$/,"QD-$1-$2-$3");
-// Sauvegarde en ligne : passer à true quand api/backup.js et la base Upstash sont en ligne.
-const BK_ONLINE=false;
-const bkCloudSave=async code=>{const r=await fetch("/api/backup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,data:bkCollect({online:true})})});if(!r.ok)throw new Error(String(r.status));try{localStorage.setItem(BK_CLOUD_AT,new Date().toISOString());}catch(e){}return true;};
-const bkCloudLoad=async code=>{const r=await fetch(`/api/backup?code=${encodeURIComponent(code)}`);if(r.status===404)throw new Error("notfound");if(!r.ok)throw new Error(String(r.status));const j=await r.json();return bkCheck(j.data);};
-const bkCloudDelete=async code=>{const r=await fetch(`/api/backup?code=${encodeURIComponent(code)}`,{method:"DELETE"});if(!r.ok&&r.status!==404)throw new Error(String(r.status));return true;};
 
 
 class SndEng {
@@ -2051,23 +2042,23 @@ function PrivacyPage({onBack,lang}){
   const t=(fr,en)=>lang==="en"?en:fr;
   const sections=lang==="en"?[
     ['📱 What the app keeps on your phone','Quiz Dignité has no account and no password. To work, it saves on your phone, in your browser\'s local storage:\n• your first name and country\n• your progress: points, badges, levels, streak, daily challenges, Escape Game\n• your settings: language, dark mode, sound\n• your "I Celebrate Myself" journal entries (if you write any)\nThis information is not sent to ONG Happy Mum\'s.'],
-    ['📝 Your "I Celebrate Myself" journal','Your journal stays only on this phone: it is never sent online, not even with the online backup. Please note: it is not protected by a password or encrypted. Someone who uses your phone could read it, and it is deleted if you clear the site\'s data.'],
-    ['💾 Backups','Backup on the phone: if you ask for it, the app creates a file or a code containing your progress. It stays with you. If you tick "include my journal", your journal is in it too: keep it somewhere safe.\nOnline backup (optional, only if you turn it on): your points, badges, levels, streak and settings are sent to our server, linked to a secret code. Never your first name, never your journal, no email. The backup is kept for 2 years after the last save, and you can delete it at any time in Settings › Backup.'],
+    ['📝 Your "I Celebrate Myself" journal','Your journal stays only on this phone: it is never sent online. Please note: it is not protected by a password or encrypted. Someone who uses your phone could read it, and it is deleted if you clear the site\'s data.'],
+    ['💾 Backups','Backup on the phone: if you ask for it, the app creates a file or a code containing your progress. It stays with you. If you tick "include my journal", your journal is in it too: keep it somewhere safe.'],
     ['🔍 Audience measurement (Google Analytics 4)','We use Google Analytics 4 to understand how the app is used: screens visited, quizzes started and finished, themes chosen, shares, device type, language and approximate country. Google Analytics places cookies (for example "_ga") and a random identifier to tell visits apart. We never send your first name, your answers you type, or your journal. This data is processed by Google, possibly outside Côte d\'Ivoire. You can block these cookies in your browser settings.'],
     ['🍪 Cookies','The only cookies used are those of Google Analytics, for audience measurement. No advertising cookies. The app\'s local storage (progress, settings, journal) is used only to make the app work on your phone.'],
     ['👧 Protection of girls','Quiz Dignité is designed for girls and young women aged 10 and above. No account, no email, no health information is requested. If something worries you, talk to a trusted adult or use the SOS & Help screen.'],
-    ['🤝 Who handles the data','ONG Happy Mum\'s does not sell or rent any data. Technical providers: Vercel (website hosting), Google (audience measurement) and, only if you turn on online backup, Upstash (backup storage).'],
-    ['✏️ Your rights & deleting your data','• Delete your progress: Settings › Reset my progress\n• Delete your online backup: Settings › Backup › Online\n• Delete everything (journal included): clear this site\'s data in your browser\nYou can ask us to access, correct or delete your data by writing to onghappymums@gmail.com.'],
+    ['🤝 Who handles the data','ONG Happy Mum\'s does not sell or rent any data. Technical providers: Vercel (website hosting), Google (audience measurement).'],
+    ['✏️ Your rights & deleting your data','• Delete your progress: Settings › Reset my progress\n• Delete everything (journal included): clear this site\'s data in your browser\nYou can ask us to access, correct or delete your data by writing to onghappymums@gmail.com.'],
     ['📞 Contact','ONG Happy Mum\'s — Abidjan, Côte d\'Ivoire\n📱 +225 07 13 51 26 98\n📧 onghappymums@gmail.com\n🌐 quizdignite.org'],
   ]:[
     ['📱 Ce que l\'app garde sur ton téléphone','Quiz Dignité n\'a ni compte ni mot de passe. Pour fonctionner, elle enregistre sur ton téléphone, dans le stockage local de ton navigateur :\n• ton prénom et ton pays\n• ta progression : points, badges, niveaux, série, défis du jour, Escape Game\n• tes réglages : langue, mode sombre, son\n• ton journal « Je me célèbre » (si tu écris dedans)\nCes informations ne sont pas envoyées à l\'ONG Happy Mum\'s.'],
-    ['📝 Ton journal « Je me célèbre »','Ton journal reste uniquement sur ce téléphone : il n\'est jamais envoyé sur Internet, même avec la sauvegarde en ligne. Attention : il n\'est pas protégé par un mot de passe ni chiffré. Une personne qui utilise ton téléphone pourrait le lire, et il est effacé si tu effaces les données du site.'],
-    ['💾 Sauvegardes','Sauvegarde sur le téléphone : si tu le demandes, l\'app crée un fichier ou un code qui contient ta progression. Il reste chez toi. Si tu coches « inclure mon journal », ton journal est dedans aussi : garde-le en lieu sûr.\nSauvegarde en ligne (facultative, seulement si tu l\'actives) : tes points, badges, niveaux, ta série et tes réglages sont envoyés sur notre serveur, liés à un code secret. Jamais ton prénom, jamais ton journal, pas d\'e-mail. La sauvegarde est conservée 2 ans après la dernière mise à jour, et tu peux la supprimer à tout moment dans Réglages › Sauvegarde.'],
+    ['📝 Ton journal « Je me célèbre »','Ton journal reste uniquement sur ce téléphone : il n\'est jamais envoyé sur Internet. Attention : il n\'est pas protégé par un mot de passe ni chiffré. Une personne qui utilise ton téléphone pourrait le lire, et il est effacé si tu effaces les données du site.'],
+    ['💾 Sauvegardes','Sauvegarde sur le téléphone : si tu le demandes, l\'app crée un fichier ou un code qui contient ta progression. Il reste chez toi. Si tu coches « inclure mon journal », ton journal est dedans aussi : garde-le en lieu sûr.'],
     ['🔍 Mesure d\'audience (Google Analytics 4)','Nous utilisons Google Analytics 4 pour comprendre comment l\'app est utilisée : écrans visités, quiz commencés et terminés, thèmes choisis, partages, type d\'appareil, langue et pays approximatif. Google Analytics dépose des cookies (par exemple « _ga ») et un identifiant aléatoire pour distinguer les visites. Nous n\'envoyons jamais ton prénom, les textes que tu écris ni ton journal. Ces données sont traitées par Google, éventuellement hors de Côte d\'Ivoire. Tu peux bloquer ces cookies dans les réglages de ton navigateur.'],
     ['🍪 Cookies','Les seuls cookies utilisés sont ceux de Google Analytics, pour la mesure d\'audience. Aucun cookie publicitaire. Le stockage local de l\'app (progression, réglages, journal) sert uniquement à faire fonctionner l\'app sur ton téléphone.'],
     ['👧 Protection des filles','Quiz Dignité s\'adresse aux filles et jeunes femmes à partir de 10 ans. Aucun compte, aucun e-mail, aucune information de santé n\'est demandée. Si quelque chose t\'inquiète, parles-en à un adulte de confiance ou utilise l\'écran SOS & Aide.'],
-    ['🤝 Qui traite les données','L\'ONG Happy Mum\'s ne vend ni ne loue aucune donnée. Prestataires techniques : Vercel (hébergement du site), Google (mesure d\'audience) et, seulement si tu actives la sauvegarde en ligne, Upstash (stockage des sauvegardes).'],
-    ['✏️ Tes droits et la suppression de tes données','• Effacer ta progression : Réglages › Réinitialiser ma progression\n• Supprimer ta sauvegarde en ligne : Réglages › Sauvegarde › En ligne\n• Tout effacer (journal compris) : efface les données de ce site dans ton navigateur\nTu peux nous demander d\'accéder à tes données, de les corriger ou de les supprimer en écrivant à onghappymums@gmail.com.'],
+    ['🤝 Qui traite les données','L\'ONG Happy Mum\'s ne vend ni ne loue aucune donnée. Prestataires techniques : Vercel (hébergement du site), Google (mesure d\'audience).'],
+    ['✏️ Tes droits et la suppression de tes données','• Effacer ta progression : Réglages › Réinitialiser ma progression\n• Tout effacer (journal compris) : efface les données de ce site dans ton navigateur\nTu peux nous demander d\'accéder à tes données, de les corriger ou de les supprimer en écrivant à onghappymums@gmail.com.'],
     ['📞 Contact','ONG Happy Mum\'s — Abidjan, Côte d\'Ivoire\n📱 +225 07 13 51 26 98\n📧 onghappymums@gmail.com\n🌐 quizdignite.org'],
   ];
   return(
@@ -3373,8 +3364,6 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
   const[withJournal,setWithJournal]=useState(false);
   const[msg,setMsg]=useState(null);
   const[busy,setBusy]=useState(false);
-  const[cloud,setCloud]=useState(()=>{try{return localStorage.getItem(BK_CLOUD)||"";}catch(e){return"";}});
-  const[cloudAt,setCloudAt]=useState(()=>{try{return localStorage.getItem(BK_CLOUD_AT)||"";}catch(e){return"";}});
   const[codeIn,setCodeIn]=useState("");const[pasteIn,setPasteIn]=useState("");
   const say=(ok,text)=>setMsg({ok,text});
   const fmt=iso=>{try{return new Date(iso).toLocaleString(lang==="en"?"en-GB":"fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});}catch(e){return iso;}};
@@ -3391,28 +3380,13 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
     try{if(navigator.share){await navigator.share({title:"Quiz Dignité",text:code});say(true,t("📤 Code envoyé. Garde-le (par exemple dans un message à toi-même).","📤 Code sent. Keep it (e.g. in a message to yourself)."));return;}}catch(e){}
     try{await navigator.clipboard.writeText(code);say(true,t("📋 Code copié ! Colle-le dans tes notes ou envoie-le-toi sur WhatsApp.","📋 Code copied! Paste it in your notes or send it to yourself on WhatsApp."));}catch(e){setPasteIn(code);setTab("restore");say(false,t("Copie impossible : ton code est affiché ci-dessous, sélectionne-le pour le copier.","Couldn't copy: your code is shown below, select it to copy."));}
   };
-  const activateCloud=async()=>{
-    setBusy(true);setMsg(null);const code=bkNewCode();
-    try{await bkCloudSave(code);localStorage.setItem(BK_CLOUD,code);setCloud(code);setCloudAt(localStorage.getItem(BK_CLOUD_AT)||"");say(true,t("☁️ Sauvegarde en ligne activée ! Note bien ton code.","☁️ Online backup on! Write down your code."));}
-    catch(e){say(false,e.message==="503"?t("La sauvegarde en ligne n'est pas encore disponible. Utilise la sauvegarde sur le téléphone en attendant.","Online backup isn't available yet. Use the phone backup for now."):t("Pas de connexion. Réessaie quand tu as Internet.","No connection. Try again when you're online."));}
-    setBusy(false);
-  };
-  const syncNow=async()=>{setBusy(true);try{await bkCloudSave(cloud);setCloudAt(localStorage.getItem(BK_CLOUD_AT)||"");say(true,t("☁️ Sauvegardé !","☁️ Saved!"));}catch(e){say(false,t("Pas de connexion. Ta progression sera sauvegardée plus tard.","No connection. Your progress will be saved later."));}setBusy(false);};
-  const deleteCloud=async()=>{
-    if(!window.confirm(t("Supprimer ta sauvegarde en ligne ? Ton code ne marchera plus.","Delete your online backup? Your code will stop working.")))return;
-    setBusy(true);try{await bkCloudDelete(cloud);localStorage.removeItem(BK_CLOUD);localStorage.removeItem(BK_CLOUD_AT);setCloud("");setCloudAt("");say(true,t("🗑️ Sauvegarde en ligne supprimée.","🗑️ Online backup deleted."));}catch(e){say(false,t("Pas de connexion. Réessaie plus tard.","No connection. Try again later."));}setBusy(false);
-  };
-  const restoreCloud=async()=>{
-    const code=bkNormCode(codeIn);if(!BK_CODE_RE.test(code)){say(false,t("Ce code n'a pas le bon format. Exemple : QD-7KXM-29PA-HT4C","This code doesn't look right. Example: QD-7KXM-29PA-HT4C"));return;}
-    setBusy(true);try{const o=await bkCloudLoad(code);bkApply(o);localStorage.setItem(BK_CLOUD,code);finishRestore();}catch(e){say(false,e.message==="notfound"?t("Aucune sauvegarde trouvée pour ce code.","No backup found for this code."):t("Pas de connexion ou service indisponible. Réessaie plus tard.","No connection or service unavailable. Try again later."));}setBusy(false);
-  };
   const restorePaste=()=>{try{const o=bkDecode(pasteIn);bkApply(o);finishRestore();}catch(e){say(false,t("Ce code de sauvegarde n'est pas valide. Vérifie que tu l'as copié en entier.","This backup code isn't valid. Check you copied all of it."));}};
   const restoreFile=ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=bkDecode(r.result);bkApply(o);finishRestore();}catch(e){say(false,t("Ce fichier n'est pas une sauvegarde Quiz Dignité.","This file isn't a Quiz Dignité backup."));}};r.readAsText(f);};
 
   const btn=(bg,col="white",extra={})=>({width:"100%",background:bg,color:col,border:"none",borderRadius:50,padding:"16px 18px",fontSize:"1.12rem",fontWeight:900,cursor:busy?"wait":"pointer",opacity:busy?.7:1,...extra});
   const card={background:"white",borderRadius:22,padding:"18px 16px",boxShadow:"0 6px 18px rgba(232,0,61,.08)",border:"1.5px solid rgba(232,0,61,.1)",display:"flex",flexDirection:"column",gap:12};
   const p={fontSize:"1.05rem",color:P.text,lineHeight:1.5,margin:0,fontWeight:600};
-  const tabs=[["local",t("📱 Sur ce téléphone","📱 On this phone")],...(BK_ONLINE?[["online",t("☁️ En ligne","☁️ Online")]]:[]),["restore",t("🔄 Restaurer","🔄 Restore")]];
+  const tabs=[["local",t("📱 Sur ce téléphone","📱 On this phone")],["restore",t("🔄 Restaurer","🔄 Restore")]];
   return(
     <div role="dialog" aria-modal="true" aria-labelledby="bk-title" style={{position:"fixed",inset:0,zIndex:500,background:"#FFF4F7",overflowY:"auto"}}>
       <div style={{maxWidth:480,margin:"0 auto",padding:"16px 16px 120px",minHeight:"100dvh",display:"flex",flexDirection:"column"}}>
@@ -3438,29 +3412,8 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
           <p style={{...p,fontSize:"0.95rem",color:P.muted}}>{t("Pour récupérer ta progression plus tard : onglet « Restaurer ».","To get your progress back later: \"Restore\" tab.")}</p>
         </div>}
 
-        {tab==="online"&&<div style={card}>
-          {!cloud?(<>
-            <p style={p}>{t("Active la sauvegarde en ligne : tu reçois un code secret, et ta progression est sauvegardée automatiquement. Sur un autre téléphone, tape ton code pour tout retrouver.","Turn on online backup: you get a secret code and your progress is saved automatically. On another phone, type your code to get everything back.")}</p>
-            <div style={{background:"#FFF4F7",borderRadius:14,padding:"12px",fontSize:"0.98rem",color:P.text,fontWeight:600,lineHeight:1.45}}>🔒 {t("Seuls tes points, badges, niveaux et ta série sont envoyés. Jamais ton prénom, jamais ton journal. Pas d'e-mail, pas de mot de passe.","Only your points, badges, levels and streak are sent. Never your name, never your journal. No email, no password.")}</div>
-            <button disabled={busy} onClick={activateCloud} style={btn(G)}>☁️ {busy?t("Un instant…","One moment…"):t("Activer la sauvegarde en ligne","Turn on online backup")}</button>
-          </>):(<>
-            <p style={{...p,textAlign:"center"}}>{t("Ton code secret :","Your secret code:")}</p>
-            <div className="T" style={{textAlign:"center",fontSize:"1.7rem",fontWeight:900,letterSpacing:2,color:P.red,background:"#FFF4F7",borderRadius:16,padding:"14px 8px",border:`2px dashed ${P.red}66`,userSelect:"all"}}>{cloud}</div>
-            <p style={{...p,fontSize:"0.98rem",textAlign:"center"}}>✍️ {t("Écris-le dans un carnet ou prends une photo. Ne le donne à personne.","Write it down or take a photo. Don't share it.")}</p>
-            <button onClick={async()=>{try{await navigator.clipboard.writeText(cloud);say(true,t("📋 Code copié !","📋 Code copied!"));}catch(e){say(false,t("Recopie le code à la main.","Copy the code by hand."));}}} style={btn("white",P.red,{border:`2.5px solid ${P.red}`})}>📋 {t("Copier le code","Copy code")}</button>
-            <div style={{textAlign:"center",fontSize:"0.98rem",color:P.muted,fontWeight:700}}>{cloudAt?`${t("Dernière sauvegarde","Last backup")} : ${fmt(cloudAt)}`:t("Pas encore sauvegardé","Not saved yet")}</div>
-            <button disabled={busy} onClick={syncNow} style={btn(G)}>☁️ {t("Sauvegarder maintenant","Save now")}</button>
-            <button disabled={busy} onClick={deleteCloud} style={btn("transparent","#C0392B",{border:"2px solid #E74C3C55",fontSize:"1rem",padding:"13px"})}>🗑️ {t("Supprimer ma sauvegarde en ligne","Delete my online backup")}</button>
-          </>)}
-        </div>}
-
         {tab==="restore"&&<div style={{display:"flex",flexDirection:"column",gap:14}}>
           <div style={{background:"#FFF4D6",borderRadius:16,padding:"12px 14px",fontSize:"1rem",fontWeight:700,color:"#9A6200",lineHeight:1.4}}>⚠️ {t("Restaurer remplace la progression actuelle de ce téléphone.","Restoring replaces this phone's current progress.")}</div>
-          {BK_ONLINE&&<div style={card}>
-            <h2 className="T" style={{fontSize:"1.25rem",fontWeight:900,color:P.red,margin:0}}>☁️ {t("Avec mon code en ligne","With my online code")}</h2>
-            <input value={codeIn} onChange={e=>setCodeIn(e.target.value.toUpperCase())} placeholder="QD-XXXX-XXXX-XXXX" autoCapitalize="characters" autoComplete="off" aria-label={t("Code en ligne","Online code")} style={{width:"100%",boxSizing:"border-box",border:"2px solid rgba(232,0,61,.25)",borderRadius:14,padding:"15px 14px",fontSize:"1.25rem",fontWeight:800,letterSpacing:1.5,textAlign:"center",color:P.text,outline:"none"}}/>
-            <button disabled={busy} onClick={restoreCloud} style={btn(G)}>🔄 {busy?t("Un instant…","One moment…"):t("Récupérer ma progression","Get my progress back")}</button>
-          </div>}
           <div style={card}>
             <h2 className="T" style={{fontSize:"1.25rem",fontWeight:900,color:P.red,margin:0}}>📱 {t("Avec mon fichier ou mon code copié","With my file or copied code")}</h2>
             <label style={btn("white",P.red,{border:`2.5px solid ${P.red}`,textAlign:"center",display:"block",boxSizing:"border-box"})}>📂 {t("Choisir mon fichier","Choose my file")}<input type="file" accept=".json,application/json,text/plain" onChange={restoreFile} style={{display:"none"}}/></label>
@@ -4189,16 +4142,8 @@ export default function App(){
     window.addEventListener("popstate",onPop);return()=>window.removeEventListener("popstate",onPop);
   },[]);
 
-  // Sauvegarde : protection du stockage + sauvegarde en ligne automatique (si activée)
+  // Sauvegarde : protection du stockage
   useEffect(()=>{bkPersist();},[]);
-  const cloudTimer=useRef(null);
-  const cloudSync=()=>{let code="";try{code=localStorage.getItem(BK_CLOUD)||"";}catch(e){}if(!code||!BK_CODE_RE.test(code))return;bkCloudSave(code).catch(()=>{});};
-  useEffect(()=>{
-    if(!user?.name&&!user?.anon)return;
-    clearTimeout(cloudTimer.current);cloudTimer.current=setTimeout(cloudSync,4000);
-    return()=>clearTimeout(cloudTimer.current);
-  },[totalPts,badges,sessions,unlocked,streak,user]);
-  useEffect(()=>{const h=()=>{if(document.visibilityState==="hidden")cloudSync();};document.addEventListener("visibilitychange",h);return()=>document.removeEventListener("visibilitychange",h);},[]);
 
   useEffect(()=>{
     const s=document.getElementById("hm-dark")||(()=>{const el=document.createElement("style");el.id="hm-dark";document.head.appendChild(el);return el;})();
