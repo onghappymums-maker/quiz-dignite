@@ -54,7 +54,7 @@ function useMusic() {
     try {
       if (!s.ctx) {
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-        s.ctx = new AC(); s.out = s.ctx.createGain(); s.out.gain.value = 0.07; s.out.connect(s.ctx.destination);
+        s.ctx = new AC(); s.out = s.ctx.createGain(); s.out.gain.value = 0.28; s.out.connect(s.ctx.destination);
       }
       s.ctx.resume();
       if (s.timer) return;
