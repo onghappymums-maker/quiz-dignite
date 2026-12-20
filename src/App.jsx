@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react";
+import Noel, { isNoel } from "./noel/Noel";
 // Section Matrimoine : chargée seulement quand on l'ouvre. Sans réseau, un message s'affiche au lieu d'un écran vide.
 const Matrimoine = lazy(() => import("./matrimoine/Matrimoine").catch(() => ({ default: ({ lang, onExit }) => (
   <div style={{ padding: "80px 24px", textAlign: "center", fontFamily: "Nunito,sans-serif" }}>
@@ -3451,7 +3452,7 @@ function BackupPanel({lang,onClose,fallbackName,startTab="local"}){
   );
 }
 
-function Settings({anChoice,setAnChoice,lang,setLang,soundOn,setSoundOn,audioOn,setAudioOn,darkMode,setDarkMode,user,setUser,onResetProgress,onBack,onNav}){
+function Settings({lang,setLang,soundOn,setSoundOn,audioOn,setAudioOn,darkMode,setDarkMode,user,setUser,onResetProgress,onBack,onNav}){
   const[confirmReset,setConfirmReset]=useState(false);
   const[showBackup,setShowBackup]=useState(false);
   const[editName,setEditName]=useState(false);
@@ -3519,7 +3520,6 @@ function Settings({anChoice,setAnChoice,lang,setLang,soundOn,setSoundOn,audioOn,
           <Switch icon={soundOn?"🔊":"🔇"} label={en?"Game sounds":"Sons du jeu"} on={soundOn} onToggle={()=>setSoundOn(p=>!p)}/>
           <div style={{width:1,background:"rgba(232,0,61,.08)"}}/>
           <Switch icon="🎤" label={en?"Voice reading":"Lecture vocale"} on={audioOn} onToggle={()=>setAudioOn(p=>!p)}/>
-          <Switch icon="📊" label={en?"Audience measurement":"Mesure d'audience"} on={anChoice==="yes"} onToggle={()=>{const c=anChoice==="yes"?"no":"yes";setAnalyticsChoice(c);if(c==="yes")loadAnalytics();setAnChoice(c);}}/>
         </div>
       </div>
 
@@ -4455,6 +4455,7 @@ export default function App(){
         <>
           <div className="BG"/>
           <FloatingBg/>
+          {isNoel()&&<Noel lang={lang}/>}
           <div className="SH">
 
         {screen==="boot"&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:64}} className="pulse">🌸</div></div>}
@@ -4495,7 +4496,7 @@ export default function App(){
 
         {screen==="celebrate"&&<JeMeCelebre lang={lang} onBack={()=>{setScreen("hub");setNavActive("home");}}/>}
         {anChoice===null&&<ConsentBanner en={lang==="en"} onChoose={c=>{setAnalyticsChoice(c);if(c==="yes")loadAnalytics();setAnChoice(c);}}/>}
-        {screen==="settings"&&<Settings anChoice={anChoice} setAnChoice={setAnChoice} lang={lang} setLang={setLang} soundOn={soundOn} setSoundOn={setSoundOn} audioOn={audioOn} setAudioOn={setAudioOn} darkMode={darkMode} setDarkMode={setDarkMode} user={user} setUser={setUser} onResetProgress={resetProgress} onBack={(dest)=>{if(dest==="about"||dest==="privacy"||dest==="sources"){setScreen(dest);}else{setScreen("hub");}}} onNav={goNav}/>}
+        {screen==="settings"&&<Settings lang={lang} setLang={setLang} soundOn={soundOn} setSoundOn={setSoundOn} audioOn={audioOn} setAudioOn={setAudioOn} darkMode={darkMode} setDarkMode={setDarkMode} user={user} setUser={setUser} onResetProgress={resetProgress} onBack={(dest)=>{if(dest==="about"||dest==="privacy"||dest==="sources"){setScreen(dest);}else{setScreen("hub");}}} onNav={goNav}/>}
         {screen==="matrimoine"&&<Suspense fallback={<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:56}} className="pulse">👑</div></div>}><Matrimoine lang={lang} onExit={()=>{setScreen("hub");setNavActive("home");window.scrollTo(0,0);}}/></Suspense>}
         {screen==="escape"&&<EscapeGame lang={lang} onBack={()=>{setScreen("games_hub");window.scrollTo(0,0);}}/>}
         {screen==="games_hub"&&<GamesHub soundOn={soundOn} toggleSound={toggleSound} unlocked={unlocked} lang={lang} onGame={startGame} onEscape={()=>{setScreen("escape");window.scrollTo(0,0);}} onBack={()=>setScreen("hub")}/>}
