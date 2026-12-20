@@ -31,9 +31,6 @@ const ga = (event, params = {}) => { try { window.gtag?.("event", event, params)
 
 // ── MESURE D'AUDIENCE (Google Analytics) : seulement avec l'accord de l'utilisatrice ──
 const AN_ID="G-WBQXRQ68K3";
-const AN_KEY="hm_analytics";
-const getAnalyticsChoice=()=>{try{return localStorage.getItem(AN_KEY);}catch(e){return null;}};
-const setAnalyticsChoice=c=>{try{localStorage.setItem(AN_KEY,c);}catch(e){} window["ga-disable-"+AN_ID]=(c!=="yes");};
 const loadAnalytics=()=>{
   if(window.__hmAnLoaded)return;window.__hmAnLoaded=true;
   window["ga-disable-"+AN_ID]=false;
@@ -42,15 +39,6 @@ const loadAnalytics=()=>{
   window.gtag('js',new Date());window.gtag('config',AN_ID);
   const sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id="+AN_ID;document.head.appendChild(sc);
 };
-const ConsentBanner=({onChoose,en})=>(
-  <div role="dialog" aria-label={en?"Audience measurement choice":"Choix de la mesure d'audience"} style={{position:"fixed",left:12,right:12,bottom:12,zIndex:900,background:"white",borderRadius:20,padding:"16px",boxShadow:"0 10px 30px rgba(232,0,61,.25)",border:"1.5px solid rgba(232,0,61,.15)",maxWidth:480,margin:"0 auto"}}>
-    <p style={{margin:"0 0 12px",fontSize:"1rem",lineHeight:1.5,color:"#4A2040",fontWeight:600}}>{en?"May we measure how the app is used (screens visited, quizzes finished) with Google Analytics? Your first name and your journal are never sent. You can change your mind at any time in Settings.":"Peut-on mesurer comment l'app est utilisée (écrans visités, quiz terminés) avec Google Analytics ? Ton prénom et ton journal ne sont jamais envoyés. Tu peux changer d'avis à tout moment dans les Réglages."}</p>
-    <div style={{display:"flex",gap:8}}>
-      <button onClick={()=>onChoose("no")} style={{flex:1,background:"white",color:"#E8003D",border:"2px solid #E8003D",borderRadius:50,padding:"12px",fontWeight:800,fontSize:"1rem",cursor:"pointer"}}>{en?"Refuse":"Refuser"}</button>
-      <button onClick={()=>onChoose("yes")} style={{flex:1,background:"linear-gradient(135deg,#E8003D,#FF6B9D)",color:"white",border:"none",borderRadius:50,padding:"12px",fontWeight:800,fontSize:"1rem",cursor:"pointer"}}>{en?"Accept":"Accepter"}</button>
-    </div>
-  </div>
-);
 
 // ── SAUVEGARDE DE LA PROGRESSION ─────────────────────────────────
 // 1) Protection : on demande au navigateur de ne pas effacer les données automatiquement.
@@ -2068,7 +2056,7 @@ function PrivacyPage({onBack,lang}){
     ['📱 What the app keeps on your phone','Quiz Dignité has no account and no password. To work, it saves on your phone, in your browser\'s local storage:\n• your first name and country\n• your progress: points, badges, levels, streak, daily challenges, Escape Game\n• your settings: language, dark mode, sound\n• your "I Celebrate Myself" journal entries (if you write any)\nThis information is not sent to ONG Happy Mum\'s.'],
     ['📝 Your "I Celebrate Myself" journal','Your journal stays only on this phone: it is never sent online. Please note: it is not protected by a password or encrypted. Someone who uses your phone could read it, and it is deleted if you clear the site\'s data.'],
     ['💾 Backups','Backup on the phone: if you ask for it, the app creates a file or a code containing your progress. It stays with you. If you tick "include my journal", your journal is in it too: keep it somewhere safe.'],
-    ['🔍 Audience measurement (Google Analytics 4)','We use Google Analytics 4 to understand how the app is used: screens visited, quizzes started and finished, themes chosen, shares, device type, language and approximate country. Google Analytics places cookies (for example "_ga") and a random identifier to tell visits apart. We never send your first name, your answers you type, or your journal. This data is processed by Google, possibly outside Côte d\'Ivoire. You can accept or refuse this measurement at first launch, and change your mind in Settings › Audience measurement. You can also block these cookies in your browser settings.'],
+    ['🔍 Audience measurement (Google Analytics 4)','We use Google Analytics 4 to understand how the app is used: screens visited, quizzes started and finished, themes chosen, shares, device type, language and approximate country. Google Analytics places cookies (for example "_ga") and a random identifier to tell visits apart. We never send your first name, your answers you type, or your journal. This data is processed by Google, possibly outside Côte d\'Ivoire. You can block these cookies in your browser settings.'],
     ['🌍 Country of use (Vercel Web Analytics)','To know which countries use the app, we use Vercel Web Analytics. It is aggregated: it sets no cookie and is not used to follow you from one visit to another. It records the approximate country, the pages visited and the device type. Hosting: Vercel.'],
     ['🍪 Cookies','The only cookies used are those of Google Analytics, for audience measurement. No advertising cookies. The app\'s local storage (progress, settings, journal) is used only to make the app work on your phone.'],
     ['👧 Protection of girls','Quiz Dignité is designed for girls and young women aged 10 and above. No account, no email, no health information is requested. If something worries you, talk to a trusted adult or use the SOS & Help screen.'],
@@ -2079,7 +2067,7 @@ function PrivacyPage({onBack,lang}){
     ['📱 Ce que l\'app garde sur ton téléphone','Quiz Dignité n\'a ni compte ni mot de passe. Pour fonctionner, elle enregistre sur ton téléphone, dans le stockage local de ton navigateur :\n• ton prénom et ton pays\n• ta progression : points, badges, niveaux, série, défis du jour, Escape Game\n• tes réglages : langue, mode sombre, son\n• ton journal « Je me célèbre » (si tu écris dedans)\nCes informations ne sont pas envoyées à l\'ONG Happy Mum\'s.'],
     ['📝 Ton journal « Je me célèbre »','Ton journal reste uniquement sur ce téléphone : il n\'est jamais envoyé sur Internet. Attention : il n\'est pas protégé par un mot de passe ni chiffré. Une personne qui utilise ton téléphone pourrait le lire, et il est effacé si tu effaces les données du site.'],
     ['💾 Sauvegardes','Sauvegarde sur le téléphone : si tu le demandes, l\'app crée un fichier ou un code qui contient ta progression. Il reste chez toi. Si tu coches « inclure mon journal », ton journal est dedans aussi : garde-le en lieu sûr.'],
-    ['🔍 Mesure d\'audience (Google Analytics 4)','Nous utilisons Google Analytics 4 pour comprendre comment l\'app est utilisée : écrans visités, quiz commencés et terminés, thèmes choisis, partages, type d\'appareil, langue et pays approximatif. Google Analytics dépose des cookies (par exemple « _ga ») et un identifiant aléatoire pour distinguer les visites. Nous n\'envoyons jamais ton prénom, les textes que tu écris ni ton journal. Ces données sont traitées par Google, éventuellement hors de Côte d\'Ivoire. Tu peux accepter ou refuser cette mesure dès le premier lancement, et changer d\'avis dans Réglages › Mesure d\'audience. Tu peux aussi bloquer ces cookies dans les réglages de ton navigateur.'],
+    ['🔍 Mesure d\'audience (Google Analytics 4)','Nous utilisons Google Analytics 4 pour comprendre comment l\'app est utilisée : écrans visités, quiz commencés et terminés, thèmes choisis, partages, type d\'appareil, langue et pays approximatif. Google Analytics dépose des cookies (par exemple « _ga ») et un identifiant aléatoire pour distinguer les visites. Nous n\'envoyons jamais ton prénom, les textes que tu écris ni ton journal. Ces données sont traitées par Google, éventuellement hors de Côte d\'Ivoire. Tu peux bloquer ces cookies dans les réglages de ton navigateur.'],
     ['🌍 Pays d\'utilisation (Vercel Web Analytics)','Pour savoir de quels pays vient l\'app, nous utilisons Vercel Web Analytics. C\'est une mesure agrégée : elle n\'utilise pas de cookie et ne sert pas à te suivre d\'une visite à l\'autre. Elle retient le pays approximatif, les pages visitées et le type d\'appareil. Hébergement : Vercel.'],
     ['🍪 Cookies','Les seuls cookies utilisés sont ceux de Google Analytics, pour la mesure d\'audience. Aucun cookie publicitaire. Le stockage local de l\'app (progression, réglages, journal) sert uniquement à faire fonctionner l\'app sur ton téléphone.'],
     ['👧 Protection des filles','Quiz Dignité s\'adresse aux filles et jeunes femmes à partir de 10 ans. Aucun compte, aucun e-mail, aucune information de santé n\'est demandée. Si quelque chose t\'inquiète, parles-en à un adulte de confiance ou utilise l\'écran SOS & Aide.'],
@@ -4127,8 +4115,7 @@ export default function App(){
   const[newBadges,setNewBadges]=useState([]);
   const[profilResult,setProfilResult]=useState(null);
   const[soundOn,setSoundOn]=useState(true);
-  const[anChoice,setAnChoice]=useState(getAnalyticsChoice);
-  useEffect(()=>{if(anChoice==="yes")loadAnalytics();},[]);
+  useEffect(()=>{loadAnalytics();},[]);
   const[audioOn,setAudioOn]=useState(true);
   const[darkMode,setDarkMode]=useState(()=>localStorage.getItem("hm_dark")==="1");
   const[navActive,setNavActive]=useState("home");
@@ -4455,7 +4442,7 @@ export default function App(){
         <>
           <div className="BG"/>
           <FloatingBg/>
-          {isNoel()&&<Noel lang={lang} hideButton={anChoice===null}/>}
+          {isNoel()&&<Noel lang={lang}/>}
           <div className="SH">
 
         {screen==="boot"&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:64}} className="pulse">🌸</div></div>}
@@ -4495,7 +4482,6 @@ export default function App(){
         {screen==="quiz_results"&&<QuizResults profile={profile} category={category} levelNum={quizLevelNum} finalScore={quizScore} qLen={quizQLen} totalPts={totalPts} lvl={lvl} newBadges={newBadges} storyDataUrl={storyDataUrl} userName={user?.name||''} lang={lang} streak={streak} onReplay={()=>startQuiz(profile,category,quizLevelNum)} onHome={()=>{setNewBadges([]);setScreen("explore");setNavActive("explore");}} onShareWA={shareWA} onNextLevel={(nextLv)=>{startQuiz(profile,category,nextLv);}}/>}
 
         {screen==="celebrate"&&<JeMeCelebre lang={lang} onBack={()=>{setScreen("hub");setNavActive("home");}}/>}
-        {anChoice===null&&<ConsentBanner en={lang==="en"} onChoose={c=>{setAnalyticsChoice(c);if(c==="yes")loadAnalytics();setAnChoice(c);}}/>}
         {screen==="settings"&&<Settings lang={lang} setLang={setLang} soundOn={soundOn} setSoundOn={setSoundOn} audioOn={audioOn} setAudioOn={setAudioOn} darkMode={darkMode} setDarkMode={setDarkMode} user={user} setUser={setUser} onResetProgress={resetProgress} onBack={(dest)=>{if(dest==="about"||dest==="privacy"||dest==="sources"){setScreen(dest);}else{setScreen("hub");}}} onNav={goNav}/>}
         {screen==="matrimoine"&&<Suspense fallback={<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:56}} className="pulse">👑</div></div>}><Matrimoine lang={lang} onExit={()=>{setScreen("hub");setNavActive("home");window.scrollTo(0,0);}}/></Suspense>}
         {screen==="escape"&&<EscapeGame lang={lang} onBack={()=>{setScreen("games_hub");window.scrollTo(0,0);}}/>}
