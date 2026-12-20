@@ -4455,7 +4455,7 @@ export default function App(){
         <>
           <div className="BG"/>
           <FloatingBg/>
-          {isNoel()&&<Noel lang={lang}/>}
+          {isNoel()&&<Noel lang={lang} hideButton={anChoice===null}/>}
           <div className="SH">
 
         {screen==="boot"&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh"}}><div style={{fontSize:64}} className="pulse">🌸</div></div>}
