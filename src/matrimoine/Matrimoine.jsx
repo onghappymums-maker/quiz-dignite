@@ -374,6 +374,8 @@ export default function Matrimoine({ lang = "fr", onExit }) {
         <div className="mat-card">
           <p>{h.resume}</p>
           {h.legende && <div className="mat-note">{ui.legend}</div>}
+        {h.id === "yaa" && <div className="mat-note">{isEn ? "Attributed portrait, authenticity disputed" : "Portrait attribué, authenticité discutée"}</div>}
+          {h.id === "yaa" && <div className="mat-note">{isEn ? "Attributed portrait, authenticity disputed" : "Portrait attribué, authenticité discutée"}</div>}
         </div>
         <div className="mat-card mat-fam">
           <strong>{f.devise}</strong>
