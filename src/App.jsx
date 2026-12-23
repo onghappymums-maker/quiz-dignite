@@ -4059,7 +4059,7 @@ function GamesHub({soundOn,toggleSound,unlocked,lang,onGame,onEscape,onBack}){
         </div>
         <h1 className="T" style={{position:"relative",margin:"0 0 10px",fontSize:32,fontWeight:900,color:"white",lineHeight:1.1}}>🕹️ {lang==="en"?"Educational Games":"Jeux Éducatifs"}</h1>
         <div style={{position:"relative",display:"flex",gap:8,flexWrap:"wrap"}}>
-          {(lang==="en"?["10 games","3 levels each","✨ Learn while playing"]:["10 jeux","3 niveaux chacun","✨ Apprends en t'amusant"]).map((c,i)=>(
+          {(lang==="en"?["11 games","3 levels each","✨ Learn while playing"]:["11 jeux","3 niveaux chacun","✨ Apprends en t'amusant"]).map((c,i)=>(
             <span key={i} style={{background:"rgba(255,255,255,.22)",borderRadius:50,padding:"6px 12px",color:"white",fontSize:16,fontWeight:800}}>{c}</span>
           ))}
         </div>
