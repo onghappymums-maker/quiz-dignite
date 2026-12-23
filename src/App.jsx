@@ -4617,6 +4617,7 @@ export default function App(){
             {[
               {n:"111",l:lang==="en"?"Police Secours (emergency police)":"Police Secours",i:"👮"},
               {n:"110",l:lang==="en"?"National Police":"Police Nationale",i:"🚔"},
+              {n:"170",l:lang==="en"?"Police Secours (emergency police)":"Police Secours",i:"👮"},
               {n:"180",l:lang==="en"?"Fire Brigade":"Sapeurs-Pompiers",i:"🚒"},
               {n:"185",l:lang==="en"?"Emergency Medical (SAMU)":"SAMU — Urgences médicales",i:"🏥"},
             ].map(n=>(
@@ -4654,8 +4655,8 @@ export default function App(){
             <div style={{background:"rgba(245,166,35,.08)",border:"1px solid rgba(245,166,35,.3)",borderRadius:12,padding:"10px 14px",marginBottom:12}}>
               <p style={{fontSize:14,color:"#996600",margin:0,lineHeight:1.6,fontWeight:600}}>
                 {lang==="en"
-                  ?"📍 Numbers for Côte d'Ivoire. Source for 1308: Ministry of Women, Family and Children (famille.gouv.ci). If you are in another country, call your local emergency services."
-                  :"📍 Numéros pour la Côte d'Ivoire. Source pour le 1308 : Ministère de la Femme, de la Famille et de l'Enfant (famille.gouv.ci). Si tu es dans un autre pays, contacte les services d'urgence locaux."}
+                  ?"📍 Numbers for Côte d'Ivoire. Sources: Orange CI (police, fire, SAMU); for 1308, Ministry of Women, Family and Children (famille.gouv.ci). If you are in another country, call your local emergency services."
+                  :"📍 Numéros pour la Côte d'Ivoire. Sources : Orange CI (police, pompiers, SAMU) ; pour le 1308, Ministère de la Femme, de la Famille et de l'Enfant (famille.gouv.ci). Si tu es dans un autre pays, contacte les services d'urgence locaux."}
               </p>
             </div>
 
